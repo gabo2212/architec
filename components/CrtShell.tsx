@@ -27,15 +27,17 @@ export function CrtShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header className="border-b border-white/15 bg-black">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 py-4">
+        <div className="mx-auto flex w-full max-w-[1800px] flex-wrap items-end justify-between gap-6 px-6 py-6 lg:px-10">
           <div>
             <p className="kicker">Final audio log · FLT 14A</p>
-            <p className="tape-title text-4xl sm:text-5xl">The 2011 Jupiter incident</p>
-            <p className="mt-2 max-w-xl text-sm text-white/70">
+            <p className="tape-title text-5xl sm:text-6xl lg:text-7xl">
+              The 2011 Jupiter incident
+            </p>
+            <p className="mt-3 max-w-4xl text-lg text-white/75">
               Pacific recovery, April 2016. The recorder is open. The crew is not.
             </p>
           </div>
-          <nav className="flex flex-wrap gap-2" aria-label="Primary">
+          <nav className="flex flex-wrap gap-3" aria-label="Primary">
             {NAV.map((item) => {
               const current = pathname === item.href;
               return (
@@ -43,7 +45,7 @@ export function CrtShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   aria-current={current ? "page" : undefined}
-                  className={`inline-flex min-h-11 items-center border px-3 font-[family-name:var(--font-display)] text-sm tracking-wide uppercase ${
+                  className={`inline-flex min-h-14 items-center border px-4 font-[family-name:var(--font-display)] text-lg tracking-wide uppercase ${
                     current
                       ? "border-[#ff1a1a] bg-[#ff1a1a] text-black"
                       : "border-white/40 text-white hover:border-white"
@@ -56,13 +58,13 @@ export function CrtShell({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
         {pathname !== "/desk" && (
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 pb-4">
-            <label className="text-sm text-white/70" htmlFor="actor">
+          <div className="mx-auto flex w-full max-w-[1800px] flex-wrap items-center gap-4 px-6 pb-6 lg:px-10">
+            <label className="text-lg text-white/70" htmlFor="actor">
               Terminal
             </label>
             <select
               id="actor"
-              className="field max-w-md"
+              className="field max-w-xl"
               value={actor.id}
               onChange={(event) => {
                 const next = presets.find((preset) => preset.id === event.target.value);
@@ -77,11 +79,11 @@ export function CrtShell({ children }: { children: React.ReactNode }) {
             </select>
           </div>
         )}
-        <p className="border-t border-[#ff1a1a] bg-black px-4 py-2 text-center font-[family-name:var(--font-display)] text-sm tracking-wide text-[#ff1a1a] uppercase">
+        <p className="border-t border-[#ff1a1a] bg-black px-6 py-3 text-center font-[family-name:var(--font-display)] text-lg tracking-wide text-[#ff1a1a] uppercase lg:px-10">
           {DESK_LINE}
         </p>
       </header>
-      <main id="content" className="mx-auto max-w-6xl px-4 py-6">
+      <main id="content" className="mx-auto w-full max-w-[1800px] px-6 py-8 lg:px-10">
         {children}
       </main>
     </div>

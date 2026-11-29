@@ -7,8 +7,8 @@ export default function BlackBoxPage() {
     <CrtShell>
       <header className="mb-6">
         <p className="kicker">FLT 14A</p>
-        <h1 className="tape-title mt-2 text-5xl sm:text-6xl">THE RECORDER</h1>
-        <p className="mt-3 max-w-2xl text-white/70">
+        <h1 className="tape-title mt-2 text-6xl sm:text-7xl">THE RECORDER</h1>
+        <p className="mt-4 max-w-5xl text-xl text-white/75">
           Two recordings, not one. The evacuation reel is 27 August. The distress
           fragment is 29 August, at 07:30. The lines below are what this desk can still
           read. A line’s presence here does not mean it is audible on both edits. The
@@ -21,11 +21,11 @@ export default function BlackBoxPage() {
         <ol className="mt-4 space-y-4">
           {RECORDER_LINES.map((entry, index) => (
             <li key={entry.line} className="border-l-2 border-[#ff1a1a] pl-4">
-              <p className="font-[family-name:var(--font-crt)] text-xs tracking-[0.2em] text-[#ff1a1a]">
+              <p className="font-[family-name:var(--font-crt)] text-sm tracking-[0.2em] text-[#ff1a1a]">
                 LOG {String(index + 1).padStart(2, "0")}
               </p>
-              <p className="tape-title text-3xl">“{entry.line}”</p>
-              <p className="text-sm text-white/70">
+              <p className="tape-title text-4xl sm:text-5xl">“{entry.line}”</p>
+              <p className="mt-2 text-lg text-white/75">
                 {entry.who} · {entry.source}
               </p>
             </li>

@@ -12,6 +12,10 @@
   --focus: #ff1a1a;
 }
 
+html {
+  font-size: 20px;
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--paper);
@@ -23,8 +27,8 @@ body {
   background: #000;
   color: #fff;
   font-family: var(--font-body), sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 1.05rem;
+  line-height: 1.55;
 }
 
 a:focus-visible,
@@ -56,13 +60,13 @@ textarea:focus-visible {
 .panel {
   border: 1px solid #2a2a2a;
   background: #050505;
-  padding: 1rem;
+  padding: 1.35rem 1.5rem;
 }
 
 .kicker {
   font-family: var(--font-crt), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.28em;
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #ff1a1a;
 }
@@ -78,14 +82,14 @@ textarea:focus-visible {
 
 .tape-enter {
   display: inline-flex;
-  min-height: 52px;
+  min-height: 4.25rem;
   align-items: center;
   justify-content: center;
   border: 2px solid #fff;
   background: rgba(0, 0, 0, 0.55);
-  padding: 0.7rem 1.4rem;
+  padding: 0.9rem 1.8rem;
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: 1.35rem;
+  font-size: 1.85rem;
   letter-spacing: 0.08em;
   color: #fff;
 }
@@ -104,11 +108,11 @@ textarea:focus-visible {
 }
 
 .btn {
-  min-height: 44px;
+  min-height: 3.25rem;
   border: 1px solid #fff;
-  padding: 0.4rem 0.9rem;
+  padding: 0.65rem 1.15rem;
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #fff;
@@ -123,10 +127,12 @@ textarea:focus-visible {
 
 .field {
   width: 100%;
+  min-height: 3.15rem;
   border: 1px solid #3a3a3a;
   background: #000;
   color: #fff;
-  padding: 0.55rem 0.7rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 1.05rem;
 }
 
 .pill {
@@ -134,9 +140,9 @@ textarea:focus-visible {
   align-items: center;
   gap: 0.35rem;
   border: 1px solid #fff;
-  padding: 0.1rem 0.45rem;
+  padding: 0.2rem 0.7rem;
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: 0.85rem;
+  font-size: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #fff;
@@ -144,7 +150,7 @@ textarea:focus-visible {
 
 .stamp {
   font-family: var(--font-display), Impact, sans-serif;
-  font-size: 1.6rem;
+  font-size: 2rem;
   letter-spacing: -0.03em;
   line-height: 0.9;
   text-transform: uppercase;
@@ -163,8 +169,8 @@ textarea:focus-visible {
 }
 
 .ship-switch {
-  min-height: 52px;
-  min-width: 7.5rem;
+  min-height: 3.6rem;
+  min-width: 9.5rem;
   border: 1px solid #6a6a6a;
   border-bottom-color: #111;
   border-radius: 4px;
@@ -174,10 +180,10 @@ textarea:focus-visible {
     0 3px 0 #000;
   color: #fff;
   font-family: var(--font-crt), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.45rem 0.7rem;
+  padding: 0.65rem 1rem;
 }
 
 .ship-switch[aria-pressed="true"] {
@@ -196,7 +202,7 @@ textarea:focus-visible {
 .role-plate {
   border: 2px solid #ff1a1a;
   background: #050505;
-  padding: 0.9rem 1rem;
+  padding: 1.25rem 1.4rem;
 }
 
 .ticker {
@@ -206,8 +212,8 @@ textarea:focus-visible {
   background: #070000;
   color: #ff1a1a;
   font-family: var(--font-crt), monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.16em;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -231,7 +237,7 @@ textarea:focus-visible {
       rgba(255, 255, 255, 0.03) 12px
     ),
     #070707;
-  padding: 0.9rem;
+  padding: 1.35rem 1.5rem;
 }
 
 .file-card-hot {
@@ -260,8 +266,9 @@ textarea:focus-visible {
   border: 3px solid #ff1a1a;
   color: #ff1a1a;
   font-family: var(--font-display), Impact, sans-serif;
+  font-size: 1.35rem;
   letter-spacing: 0.04em;
-  padding: 0.2rem 0.45rem;
+  padding: 0.35rem 0.7rem;
   text-transform: uppercase;
 }
 
@@ -275,7 +282,7 @@ textarea:focus-visible {
     #1a0000 6px
   );
   color: #fff;
-  min-height: 16rem;
+  min-height: 22rem;
   display: grid;
   place-items: center;
   text-align: center;

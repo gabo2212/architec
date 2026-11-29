@@ -110,8 +110,8 @@ export function RequestDetailClient() {
             <p className="font-[family-name:var(--font-crt)] text-[var(--amber)]">
               {detail.id}
             </p>
-            <h1 className="tape-title mt-1 text-4xl">{detail.title}</h1>
-            <p className="mt-3">{detail.description}</p>
+            <h1 className="tape-title mt-2 text-5xl lg:text-6xl">{detail.title}</h1>
+            <p className="mt-4 text-lg leading-relaxed">{detail.description}</p>
             <p className="mt-3 text-sm text-[var(--muted)]">
               <span className="pill">{STATUS_READOUT[detail.status]}</span>{" "}
               {CATEGORY_LABELS[detail.category]}
@@ -130,7 +130,10 @@ export function RequestDetailClient() {
             <ActionBtn onClick={() => void assign()} label="Take this file" />
           )}
           {canNotes && detail.status === "ASSIGNED" && (
-            <ActionBtn onClick={() => void status("IN_PROGRESS")} label="Start the log" />
+            <ActionBtn
+              onClick={() => void status("IN_PROGRESS")}
+              label="Start the log"
+            />
           )}
           {canNotes && detail.status === "IN_PROGRESS" && (
             <ActionBtn onClick={() => void status("RESOLVED")} label="Mark contained" />
@@ -170,7 +173,7 @@ function NotesPanel({ notes }: { notes: { body: string; authorId: string }[] }) 
   return (
     <div className="panel">
       <p className="kicker">Internal notes</p>
-      <ul className="mt-2 space-y-1 text-xs">
+      <ul className="mt-3 space-y-2 text-lg">
         {notes.map((n, i) => (
           <li key={i}>
             [{n.authorId}] {n.body}

@@ -37,7 +37,7 @@ export default function NewRequestPage() {
 
   return (
     <CrtShell>
-      <section className="panel max-w-xl">
+      <section className="panel w-full max-w-4xl">
         <h1 className="kicker">New request</h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Title and description are required. The desk rejects an empty file even if the

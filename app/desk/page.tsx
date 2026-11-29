@@ -23,14 +23,16 @@ type Row = {
 };
 
 const FEED = [
-  "KEY SIGNATURE NEAR REQ-1060",
-  "LIFE SUPPORT NOMINAL",
-  "AUDIO FRAGMENT RECOVERED — FLT 14A",
-  "HULL STRESS +0.3%",
-  "CASE BAKER SURVIVOR ROLL ACTIVE",
-  "VENT MIC BAY 2 — UNFILED ON CLERK TERMINAL",
-  "7:30 CARRIER STILL OPEN",
-  "PACIFIC CRATE SEAL INTACT",
+  "EARLY 2011 DEPARTURE — DAY WITHHELD",
+  "JULY DIVERSION — DAY APPROXIMATE",
+  "SCI-0824 — MOVEMENT UNDER THE ICE, NO SAMPLE",
+  "27 AUGUST REEL AND 29 AUGUST 07:30 ARE TWO TAPES",
+  "28 AUGUST — NO PAGE IN THE DRAWER",
+  "POD TRACK ENDS 9 SEPTEMBER — ARRIVAL BLANK",
+  "CASE BAKER ON THE SURVIVOR ROLL — RETURN UNDATED",
+  "PACIFIC CRATE SEALED — CREW NOT IN THE NET",
+  "BAY 2 VENT SPIKE — NOT ON THE CLERK TERMINAL",
+  "WRECK, PHAETHON, SC-84, AND 2167 KEPT APART",
 ];
 
 export default function DeskPage() {
@@ -148,8 +150,8 @@ export default function DeskPage() {
       <div className={glitch ? "board-glitch" : undefined}>
         <section className="role-plate mb-3">
           <p className="kicker">Who is at the terminal</p>
-          <p className="tape-title text-4xl">{actor.displayName}</p>
-          <p className="mt-1 text-sm text-white/80">{plate}</p>
+          <p className="tape-title text-5xl sm:text-6xl">{actor.displayName}</p>
+          <p className="mt-2 text-lg text-white/80">{plate}</p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Terminal">
             {presets.map((preset) => (
               <button
@@ -165,7 +167,7 @@ export default function DeskPage() {
           </div>
         </section>
 
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-white/70">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-lg text-white/75">
           <p aria-live="polite">{FEED[feedIndex]}</p>
           <div className="flex gap-2">
             <button type="button" className="btn" onClick={() => setPlayback(true)}>
@@ -184,8 +186,8 @@ export default function DeskPage() {
         {vaultDown ? (
           <div className="offline-screen">
             <div>
-              <p className="tape-title text-5xl text-[#ff1a1a]">Black box offline</p>
-              <p className="mt-3 text-xl">503 — contact ground control</p>
+              <p className="tape-title text-6xl text-[#ff1a1a]">Black box offline</p>
+              <p className="mt-4 text-2xl">503 — contact ground control</p>
               <button
                 type="button"
                 className="ship-switch ship-switch-hazard mt-6"
@@ -197,32 +199,32 @@ export default function DeskPage() {
           </div>
         ) : (
           <>
-            <label className="mb-3 flex items-center gap-2 text-sm text-white/70">
+            <label className="mb-4 flex items-center gap-3 text-lg text-white/75">
               Show
               <select
-                className="field max-w-xs"
+                className="field max-w-md"
                 value={filter}
                 onChange={(event) =>
                   setFilter(event.target.value as RequestStatus | "ALL")
                 }
               >
                 <option value="ALL">Every open file</option>
-                {(["NEW", "ASSIGNED", "IN_PROGRESS", "RESOLVED", "CLOSED"] as const).map(
-                  (status) => (
-                    <option key={status} value={status}>
-                      {STATUS_READOUT[status]}
-                    </option>
-                  ),
-                )}
+                {(
+                  ["NEW", "ASSIGNED", "IN_PROGRESS", "RESOLVED", "CLOSED"] as const
+                ).map((status) => (
+                  <option key={status} value={status}>
+                    {STATUS_READOUT[status]}
+                  </option>
+                ))}
               </select>
             </label>
             {actor.role === "EMPLOYEE" && (
-              <p className="mb-3 text-sm text-white/70">
+              <p className="mb-4 text-lg text-white/75">
                 You can read the files you opened. Hale works them. Cole seals them. One
                 file from another watch is hidden.
               </p>
             )}
-            <ul className="space-y-3">
+            <ul className="grid gap-5">
               {ordered.map((row) => (
                 <FileCard
                   key={row.id}
@@ -339,23 +341,27 @@ function FileCard({
               />
             )}
           </p>
-          <h2 className="tape-title mt-1 text-3xl">{row.title}</h2>
-          <p className="mt-2 max-w-3xl text-sm text-white/75">{row.description}</p>
+          <h2 className="tape-title mt-2 text-4xl lg:text-5xl">{row.title}</h2>
+          <p className="mt-3 text-lg leading-relaxed text-white/80">
+            {row.description}
+          </p>
         </div>
         <div className="text-right">
           <p className="pill">{STATUS_READOUT[row.status]}</p>
-          <p className="mt-2 text-xs tracking-[0.16em] text-[#ff1a1a]">{threat}</p>
-          <p className="mt-1 text-xs text-white/60">{CATEGORY_LABELS[row.category]}</p>
+          <p className="mt-2 text-sm tracking-[0.16em] text-[#ff1a1a]">{threat}</p>
+          <p className="mt-1 text-base text-white/70">
+            {CATEGORY_LABELS[row.category]}
+          </p>
         </div>
       </div>
       {row.status === "CLOSED" && (
         <p className="seal-stamp mt-3">Classified — supervisor seal</p>
       )}
       {role === "EMPLOYEE" ? (
-        <p className="mt-3 text-sm text-white/50">Notes sealed on this terminal.</p>
+        <p className="mt-4 text-base text-white/55">Notes sealed on this terminal.</p>
       ) : (
         row.internalNotes[0] && (
-          <p className="mt-3 text-sm text-white/70">
+          <p className="mt-4 text-base text-white/75">
             Latest note: {row.internalNotes[row.internalNotes.length - 1].body}
           </p>
         )
@@ -363,11 +369,14 @@ function FileCard({
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {nextStep(row, role, onAssign, onStatus)}
         {row.status !== "CLOSED" || role === "SUPERVISOR" ? (
-          <Link href={`/requests/${row.id}`} className="text-sm text-white/70 underline">
+          <Link
+            href={`/requests/${row.id}`}
+            className="text-lg text-white/75 underline"
+          >
             Read the file
           </Link>
         ) : (
-          <p className="text-sm text-white/50">Sealed. Only Cole can open it.</p>
+          <p className="text-lg text-white/55">Sealed. Only Cole can open it.</p>
         )}
       </div>
       {notice && <p className="alert mt-3">{notice}</p>}
