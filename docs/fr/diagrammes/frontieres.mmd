@@ -1,11 +1,15 @@
 flowchart TB
-  subgraph transport [Transport_UI]
-    UI[Next_js_App]
-    API[Route_Handlers]
+  subgraph transport [UI_et_API_contrat_public]
+    UI[Ecrans_Next_js]
+    API[Handlers_app_api_requests]
   end
-  subgraph application [Application]
-    UC[Use_Cases]
-    DOM[Domain_ServiceRequest]
+  subgraph application [Cas_d_utilisation]
+    UC[Use_cases]
+    AUTHCHK[AuthorizationService_can]
+    TX[Charger_regles_enregistrer]
+  end
+  subgraph domaine [Domaine_proprietaire]
+    DOM[ServiceRequest_et_InternalNote]
   end
   subgraph ports_layer [Ports]
     REPO[RequestRepository]
@@ -13,12 +17,14 @@ flowchart TB
     IDEM[IdempotencyStore]
   end
   subgraph adapters [Adaptateurs]
-    MEM[InMemoryRepository]
-    RBAC[StaticRoleAuthorization]
-    IDMEM[InMemoryIdempotency]
+    MEM[InMemoryRequestRepository]
+    RBAC[StaticRoleAuthorizationAdapter]
+    IDMEM[InMemoryIdempotencyStore]
   end
-  UI --> API
-  API --> UC
+  FAIL[PERSISTENCE_vers_HTTP_503]
+  UI --> API --> UC
+  UC --> AUTHCHK
+  UC --> TX
   UC --> DOM
   UC --> REPO
   UC --> AUTH
@@ -26,3 +32,5 @@ flowchart TB
   REPO --> MEM
   AUTH --> RBAC
   IDEM --> IDMEM
+  MEM -.-> FAIL
+  TX -.-> FAIL

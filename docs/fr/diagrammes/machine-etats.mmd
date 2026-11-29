@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> NEW
+  NEW --> ASSIGNED: affectation
+  ASSIGNED --> IN_PROGRESS: garde 1 assignedAgentId
+  IN_PROGRESS --> RESOLVED: agent ou superviseur
+  RESOLVED --> CLOSED: garde 2 SUPERVISOR seulement
+  CLOSED --> [*]: terminal, lecture superviseur
