@@ -17,7 +17,7 @@ export function Example() {
   }, []);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-black">
+    <div className="absolute inset-0 overflow-hidden bg-black">
       <canvas ref={canvasRef} className="block h-full w-full touch-none" />
     </div>
   );

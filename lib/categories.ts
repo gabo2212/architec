@@ -33,16 +33,16 @@ export const THREAT_LABEL: Record<RequestCategory, string> = {
 
 export const CATEGORY_HELP: Record<RequestCategory, string> = {
   KEY_CONTAINMENT:
-    "Keys, keis, and kies are one hostile. Waldron spelled it K-I-E-S so the files would not split.",
+    "Keys, Keis, and Kies are one register. A change of spelling is not a second organism.",
   BLACK_BOX_ACCESS:
-    "Access to the Pacific recorder: the 27 August evacuation and Waldron’s ice log.",
+    "The Pacific recorder: the 27 August evacuation reel and the 29 August 07:30 fragment are separate tapes.",
   ARCHIVE_DISCREPANCY:
     "A plate in the crate contradicts the casualty roll. Keep it. Do not let it overwrite the roll.",
   HARDWARE_VAULT:
-    "The ship, the pod, the Europa wreck, or the box the fishing boat brought in.",
+    "The ship reported lost toward Jupiter, the pod, or the box the fishing boat brought in. The Europa wreck is another account.",
   COMMS_INCIDENT:
-    "The 7:30 call, a missing answer, or a voice that may not be the speaker.",
+    "The 29 August 07:30 call, a missing answer, or a voice that may not be the speaker.",
   GENERAL_INQUIRY: "Anything else the recovery desk still has to file.",
   LONE_SURVIVOR_REVIEW:
-    "Priority. The roll says Baker lived. The cabin plate says he did not. The roll stands until a body says otherwise.",
+    "Priority. The roll credits Baker with survival. It does not date his return. The cabin plate says he did not leave. The roll stands.",
 };

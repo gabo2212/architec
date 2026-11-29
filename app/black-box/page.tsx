@@ -9,8 +9,10 @@ export default function BlackBoxPage() {
         <p className="kicker">FLT 14A</p>
         <h1 className="tape-title mt-2 text-5xl sm:text-6xl">THE RECORDER</h1>
         <p className="mt-3 max-w-2xl text-white/70">
-          Two tapes from the crate. The short one is the final audio log. The long one
-          is the roll: deceased, deceased, deceased, then Baker reloading.
+          Two recordings, not one. The evacuation reel is 27 August. The distress
+          fragment is 29 August, at 07:30. The lines below are what this desk can still
+          read. A line’s presence here does not mean it is audible on both edits. The
+          player is a reconstruction. It is not an untouched original.
         </p>
       </header>
       <TapePlayer />

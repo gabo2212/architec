@@ -16,6 +16,14 @@ export type Dossier = {
   notes: string[];
 };
 
+export type Standing =
+  | "Working record"
+  | "No entry"
+  | "Disputed"
+  | "Other account"
+  | "Unverified"
+  | "Anomaly";
+
 export const DOSSIERS: Dossier[] = [
   {
     id: "speed",
@@ -23,14 +31,15 @@ export const DOSSIERS: Dossier[] = [
     callsign: "IShowSpeed",
     image: "/crew/ishowspeed.jpg",
     rank: "Commander",
-    duty: "Odyssey 9, flight command",
-    status: "Killed, 27 August 2011",
+    duty: "Odyssey 9, flight command and communications",
+    status: "Presumed dead",
     record:
-      "Watkins took the ship off the Jupiter trajectory when the ice on Europa started moving. On the night of the boarding he ordered the evacuation. He is the first man the Keys take. The wreck photos still filed under Jupiter show a suit with his name tape in a vent. No body was ever returned.",
+      "Watkins took the ship off its Jupiter track when the ice on Europa started moving. On the evacuation reel he orders the deck cleared. Several accounts report him lost first. The tape does not establish the order, and no body was returned. A wreck plate shows a suit with his name in a vent. That plate belongs to a different end for the ship, and it is not this roll.",
     lastTransmission: "They’re in the vents. Everybody off this deck.",
     notes: [
-      "One Europa survey says he went back into the ship after Baker reached the backup craft.",
+      "One Europa survey says he went back into the ship after Baker reached the pod. That survey is the wreck account, not this ledger.",
       "A lunar listening post logged a voice like his in 2014. The desk does not count that as survival.",
+      "A cave image is said to resemble him. Identity unverified. It does not reopen the roll.",
       "Callsigns on the portrait: Darren, Watkins Jr., Speed.",
     ],
   },
@@ -39,17 +48,17 @@ export const DOSSIERS: Dossier[] = [
     name: "Case Dylan Baker",
     callsign: "CaseOh",
     image: "/crew/caseoh.jpg",
-    rank: "Gunner",
-    duty: "Odyssey 9, arms and the escape pod",
-    status: "Sole survivor",
+    rank: "Emergency systems",
+    duty: "Odyssey 9, the pod and the last attempt to leave",
+    status: "Sole credited survivor. Return not dated.",
     record:
-      "Baker is the name the casualty roll sends home. He takes the gun Joe shouts for, fires, calls a reload, and reaches the pod as Odyssey 9 goes into Jupiter. Recovery hears a second set of life signs in that pod and then loses the track for eleven days. When he is found he will not say what rode back with him. Project Phaethon is built around the fact that he is alive and the others are not.",
+      "Baker is the name the survivor roll carries forward. He is reported into the pod as Odyssey 9 is reported lost toward Jupiter. Eleven days later the pod drops off the track. Survival is marked. Arrival is blank. Some editions catch him on the gun: he takes it, fires, and calls a reload. What this roll certifies is the pod, not the gun. A recovery note mentions a second life sign. Nothing else confirms a second passenger, and this desk does not. Project Phaethon names him as a living witness. The proposal disagrees with itself on the year, and it is not proof he came home.",
     lastTransmission: "I got the gun. Reloading.",
     notes: [
-      "Cabin copy: he holds the line and bleeds out before the hatch seals. That copy is stamped damaged.",
+      "Cabin copy: he holds the line and bleeds out before the hatch seals. That copy is stamped disputed.",
       "Pod copy: the pod launches and vanishes. Missing, presumed dead. Contradicts the roll.",
-      "A late file in his voice says only “I’m still out here.” The voice print is not clean.",
-      "Also filed as Case, Case-O, and Queso.",
+      "A later signal in a voice like his says only “I’m still out here.” The print is dirty. It is not in the April 2016 crate, and it may not be him.",
+      "Also filed as Case, Case D. Baker, Case-O, and Queso.",
     ],
   },
   {
@@ -59,14 +68,14 @@ export const DOSSIERS: Dossier[] = [
     image: "/crew/kreekcraft.jpg",
     rank: "Science officer",
     duty: "Odyssey 9, Europa survey",
-    status: "Presumed dead, 27 August 2011",
+    status: "Presumed dead",
     record:
-      "Waldron is the first to write the things under the ice down. On 24 August his log says they move together like they are thinking. Three days later he locks the control room and places the 7:30 call to NASA. The line ends in a scream. Forest and Forrest are the same man. Do not open a second crew file.",
+      "Waldron writes the things under the ice down. On 24 August the notes say they move together. No sample is certified. The evacuation reel is 27 August. The 28th has no reliable page. On 29 August, at 07:30, a voice like his reaches Mission Control. The fragment ends before the crew is accounted for. A recognized voice is not an identification. Forest and Forrest are the same man on this manifest. Do not open a second crew file. Older losses also name a Waldron. This drawer does not decide whether they are relatives, copies, or someone else.",
     lastTransmission: "The keys, spelled K-I-E-S. They’re through the lock.",
     notes: [
-      "Sealed note, Triple T: something may have killed him and finished the 7:30 call in his voice. Unconfirmed.",
-      "A 2018 manifest names a ship Kreek-1 with Waldron in the chair. No launch record supports it.",
-      "His suit is among the ones the 2012 Europa party refuses to open.",
+      "Sealed note, Triple T: something may have finished the 07:30 call in his voice. Unverified. Not the working conclusion.",
+      "A 2018 manifest names a ship Kreek-1 with Waldron in the chair. That file is later than this vault. No launch record supports it.",
+      "A 2012 wreck party refuses to open a suit. That party boarded a different account of the ship.",
     ],
   },
   {
@@ -76,13 +85,13 @@ export const DOSSIERS: Dossier[] = [
     image: "/crew/joebartolozzi.jpg",
     rank: "Engineer",
     duty: "Odyssey 9, systems",
-    status: "Missing",
+    status: "Missing. Disputed sleeve, not a finding.",
     record:
-      "Bartolozzi leaves the engineering bay when Watkins stops answering. The recorder gets one word from him in the dark, then nothing. He is the one who yells for the gun. Baker answers. Bartolozzi does not. The 2012 Europa party and the 2013 probe both come back without a trace of him.",
+      "Bartolozzi is the engineer on the working manifest. When Watkins stops answering, the bay goes quiet. Some editions catch one word, “Hello,” and a shout for the gun. Baker answers. Bartolozzi does not. His fate stays open. A disputed sleeve alleges he already knew more than the others. The allegation is unsubstantiated and is not entered on the roll.",
     lastTransmission: "Hello.",
     notes: [
-      "A damaged channel keeps his breathing on the line after the casualty roll has already marked him dead.",
-      "The 2167 fragment in this vault is a man using his name. He says he killed everybody. The date on that tape cannot be trusted.",
+      "A damaged channel keeps his breathing on the line after some copies have already marked him dead. Those copies are not the roll.",
+      "The 2167 fragment uses his name and says he killed everybody. Chronology failed. It sits in the annex, not in the Pacific crate.",
     ],
   },
   {
@@ -90,199 +99,380 @@ export const DOSSIERS: Dossier[] = [
     name: "Mateo O. Algo",
     callsign: "O. Algo",
     image: "/crew/oalgo.jpg",
-    rank: "Payload specialist",
-    duty: "Odyssey 9, the thing the Keys already wanted",
-    status: "Missing, taken on the ship",
+    rank: "Mission specialist",
+    duty: "Odyssey 9, mission specialist",
+    status: "Missing",
     record:
-      "Algo is not a NASA hire in the ordinary sense. The Keys had his name before Odyssey 9 left the ground. He says “o algo” the way other men say “or something,” and the older chase files use that phrase as a tag for him. On 27 August he runs the length of the ship shouting that the keys are taking him. Four-person manifests sometimes drop him. The flight portrait does not.",
+      "Algo is on the five-person portrait. Shorter manifests sometimes drop him. This desk does not. On the evacuation reel he is in the corridors. He says “o algo” the way other men say “or something,” and older chase scraps use that phrase as a tag. An unverified sleeve claims the Keys already had his name, or that he had made some bargain. The evidence is not decisive. The file stays unverified.",
     lastTransmission: "The keys are taking me.",
     notes: [
-      "Chase files from before the launch show brass keys with faces following him on Earth.",
+      "Chase scraps show brass keys with faces. They are not a certified pre-launch record.",
       "The five-person boarding list is the one that matches the portrait: Algo, Waldron, Watkins, Baker, Bartolozzi.",
     ],
   },
 ];
 
-export const MISSION_TIMELINE = [
+export const FLIGHT_MANIFEST = [
   {
-    when: "1965",
-    text: "A box with no ship number says only “Help! The keys are chasing me.” It sits in this vault because the voice is the same family as 2011.",
+    id: "O9-01",
+    name: "Case Baker",
+    role: "Emergency systems",
+    status: "Sole credited survivor. The pod departure is reported. His return is blank.",
   },
   {
-    when: "1977",
-    text: "Waldron, no relation confirmed, vanishes off a Uranus pass. A second loss is logged at Saturn in 1980. Both files are stamped with a key.",
+    id: "O9-02",
+    name: "Darren Watkins Jr.",
+    role: "Commander, communications",
+    status: "Presumed dead. Several accounts name him first. The order is not established.",
   },
   {
-    when: "11 Apr 1997",
-    text: "Two separate losses on the same date. The covers are burned. The word Kies is cut into one of them.",
+    id: "O9-03",
+    name: "Forrest Waldron",
+    role: "Science officer",
+    status: "Presumed dead. Forest and Forrest are one file.",
   },
   {
-    when: "2 Feb 2011",
-    text: "Odyssey 9 launches. Crew on the flight portrait: Watkins, Baker, Waldron, Bartolozzi, Mateo O. Algo.",
+    id: "O9-04",
+    name: "Joseph Bartolozzi",
+    role: "Engineer",
+    status: "Missing. A disputed sleeve questions him. It is not a finding.",
   },
   {
-    when: "5 Jul 2011",
-    text: "The ship is near Jupiter. Instruments pick up movement under the ice of Europa. The trajectory is changed.",
+    id: "O9-05",
+    name: "Mateo O. Algo",
+    role: "Mission specialist",
+    status: "Missing. Prior contact with the Keys is unverified.",
   },
   {
-    when: "24 Aug 2011",
-    text: "Waldron’s log: the shapes under the ice move together like they are thinking.",
-  },
-  {
-    when: "27 Aug 2011",
-    text: "Boarding. Watkins dies first. Bartolozzi goes after him. Algo is taken in the corridors. Waldron makes the 7:30 call. Baker reaches the pod. The ship falls.",
-  },
-  {
-    when: "2012",
-    text: "A rescue party reaches the Europa wreck. The Keys are still aboard. They do not bring anyone out.",
-  },
-  {
-    when: "2013",
-    text: "An uncrewed probe takes samples. It still cannot account for Bartolozzi or Baker.",
-  },
-  {
-    when: "Apr 2016",
-    text: "A fishing boat pulls the Odyssey 9 recorder out of the Pacific. This desk opens on that day.",
+    id: "GND-01",
+    name: "Nicholas Stewart",
+    role: "Ground flight director",
+    status: "Not entered as a passenger. Other accounts put him on a different ship.",
   },
 ];
 
-export const RECOVERED_FILES = [
+export const MISSION_TIMELINE: {
+  id: string;
+  when: string;
+  standing: Standing;
+  text: string;
+}[] = [
   {
-    id: "recorder",
-    title: "Flight recorder",
-    when: "Recovered Apr 2016",
-    where: "Pacific, fishing boat",
-    crew: "All five voices, some of them cut short",
-    detail:
-      "Four minutes from the evacuation. “They’re in the vents.” Joe’s “Hello.” Algo running. The 7:30 call. Baker on the gun. The rest is static and a chant.",
+    id: "depart",
+    when: "Early 2011",
+    standing: "Working record",
+    text: "Odyssey 9 departs on a classified expedition. The exact day is withheld. Five names are on the portrait: Watkins, Baker, Waldron, Bartolozzi, Mateo O. Algo. A 2 February launch belongs to another account and is not written here.",
   },
   {
-    id: "roll",
-    title: "Casualty roll",
-    when: "Filed after the pod fix",
-    where: "Recovery office",
-    crew: "Watkins dead, Waldron dead, Bartolozzi missing, Algo missing, Baker alive",
-    detail:
-      "This is the working roll. Baker is the only survivor. The desk does not promote any other list above it.",
+    id: "divert",
+    when: "Jul 2011",
+    standing: "Working record",
+    text: "The mission is turned toward Europa after anomalous readings under the ice. The day is approximate. A dated 5 July arrival, and a 10 July crash, are filed with the wreck account. They are not this entry.",
   },
   {
-    id: "cabin",
-    title: "Cabin copy",
+    id: "ice",
+    when: "24 Aug 2011",
+    standing: "Working record",
+    text: "Waldron’s science notes report coordinated movement beneath the ice. No sample is certified. The office enters it as movement, not as life, and will not use the word intelligence until a second reading exists.",
+  },
+  {
+    id: "evac",
     when: "27 Aug 2011",
-    where: "Damaged plate from the wreck",
+    standing: "Working record",
+    text: "The evacuation reel, about four minutes. Containment fails. The report places entities inside the ship. The crew can no longer treat the interior as sealed. This reel is not the 07:30 call.",
+  },
+  {
+    id: "gap",
+    when: "28 Aug 2011",
+    standing: "No entry",
+    text: "Nothing reliable sits between the evacuation and the final distress call. The drawer does not invent a page for the gap.",
+  },
+  {
+    id: "final",
+    when: "29 Aug 2011, 07:30",
+    standing: "Working record",
+    text: "A voice like Waldron’s contacts Mission Control. The distress fragment ends without a full account of the crew. Identification is by resemblance. The channel is retained without a firm attribution.",
+  },
+  {
+    id: "loss",
+    when: "29 Aug 2011",
+    standing: "Working record",
+    text: "Baker is reported to have reached an emergency pod. Odyssey 9 is then reported lost toward Jupiter. That is the working fate of the ship. It is not a wreck left intact on Europa.",
+  },
+  {
+    id: "pod",
+    when: "9 Sep 2011",
+    standing: "Working record",
+    text: "The pod ceases to be trackable, eleven days after the 29 August loss. The date is counted from that interval. It is not a separate exhibit. Departure may be marked reported. Arrival stays blank.",
+  },
+  {
+    id: "pacific",
+    when: "Apr 2016",
+    standing: "Working record",
+    text: "Fishermen recover the recorder in the Pacific. No transport capsule came with it. How it returned to Earth is not in the envelope. This desk opens on that day. The crew is still not accounted for.",
+  },
+];
+
+export const OTHER_LEDGERS: {
+  id: string;
+  when: string;
+  standing: Standing;
+  text: string;
+}[] = [
+  {
+    id: "ARCH-65",
+    when: "1965",
+    standing: "Other account",
+    text: "A thin distress recording. Pursuit by Keys. Vessel, place, and speaker are not established. Do not give the voice to the 2011 crew.",
+  },
+  {
+    id: "CREE-CANIS-1C",
+    when: "16 Dec 1977",
+    standing: "Other account",
+    text: "A Uranus expedition. A crash is reported on Cordelia. A Waldron’s fate is uncertain. Relation to the 2011 science officer is not settled.",
+  },
+  {
+    id: "SAT-80",
+    when: "3 Oct 1980",
+    standing: "Other account",
+    text: "Saturn. Debris from the rings. A Waldron disappears. Same caution as the 1977 file. Do not merge the two into one man.",
+  },
+  {
+    id: "KEY-97-A",
+    when: "11 Apr 1997",
+    standing: "Other account",
+    text: "An earlier Keys expedition. That account credits a Baker with survival. It is not a return record for Odyssey 9.",
+  },
+  {
+    id: "SAT-97-B",
+    when: "1997",
+    standing: "Other account",
+    text: "Another mission diverted toward Saturn. A different roster. The day is blank. Do not copy 11 April from the other cover.",
+  },
+];
+
+export const RECOVERED_FILES: {
+  id: string;
+  title: string;
+  standing: Standing;
+  when: string;
+  where: string;
+  crew: string;
+  detail: string;
+}[] = [
+  {
+    id: "FLT-14A-EVAC",
+    title: "Evacuation reel",
+    standing: "Working record",
+    when: "27 Aug 2011",
+    where: "Long account, about four minutes",
+    crew: "Crew still aboard",
+    detail:
+      "Containment has failed. Entities are reported in the ship. This is the evacuation recording. It is not the 07:30 distress call. The desk holds it as a reconstruction of the working account, not as an untouched original tape.",
+  },
+  {
+    id: "FLT-14A-FINAL",
+    title: "Final distress fragment",
+    standing: "Working record",
+    when: "29 Aug 2011, 07:30",
+    where: "Mission Control channel",
+    crew: "A voice resembling Waldron",
+    detail:
+      "Panic, a report of entities, then the channel breaks down. The fragment does not finish the crew. A recognized voice does not establish who is speaking, or where they are. The black box holds this piece. The evacuation reel is the other recording.",
+  },
+  {
+    id: "SCI-0824",
+    title: "Europa science notes",
+    standing: "Working record",
+    when: "24 Aug 2011",
+    where: "Waldron, science office",
+    crew: "Forrest Waldron",
+    detail:
+      "Coordinated movement under the ice. Entered as movement, not as life. No sample. The word intelligence stays out of the summary until a second reading exists.",
+  },
+  {
+    id: "SUR-01",
+    title: "Survivor register",
+    standing: "Working record",
+    when: "After the loss. Return undated.",
+    where: "Casualty office",
+    crew: "Baker credited. Four unresolved.",
+    detail:
+      "Baker is the only name carried forward. The other four stay presumed dead or missing. Survival is not a return to Earth. A 2026 signal and homecoming exist only in another branch, and even there the sender’s identity is questioned. They are not exhibits in this 2016 drawer.",
+  },
+  {
+    id: "POD-11",
+    title: "Pod tracking",
+    standing: "Working record",
+    when: "9 Sep 2011, counted",
+    where: "Eleven days after 29 August",
+    crew: "Baker reported aboard",
+    detail:
+      "Departure may be marked reported. Arrival stays blank. The track ends. Do not close a crew file on an empty screen. No authenticated landing is attached to this branch.",
+  },
+  {
+    id: "REC-PAC-16",
+    title: "Pacific intake",
+    standing: "Working record",
+    when: "Apr 2016",
+    where: "Fishing recovery, Pacific",
+    crew: "Recorder only. The crew is not in the net.",
+    detail:
+      "Housing received. The serial face is unreadable. No transport capsule came with it. The recovery vessel left no transfer record in the envelope.",
+  },
+  {
+    id: "ALT-EUROPA-12",
+    title: "Europa wreck expedition",
+    standing: "Other account",
+    when: "2012, with its own earlier dates",
+    where: "Separate crash account",
+    crew: "Wreck party. None brought out.",
+    detail:
+      "In that account Odyssey 9 launches on 2 February 2011, is near Jupiter on 5 July, and crashes on Europa on 10 July. A crewed party reaches the wreck in 2012. The entities are still present. Those dates stay together. They cannot also be the ship that is evacuated on 27 August and lost toward Jupiter on 29 August.",
+  },
+  {
+    id: "ALT-PROBE-13",
+    title: "Sampling probe",
+    standing: "Other account",
+    when: "2013",
+    where: "Same Europa-crash account",
+    crew: "Bartolozzi and Baker still unaccounted, in that account",
+    detail:
+      "A robotic sampling follows the 2012 party. It does not close the Odyssey 9 roll, and it does not prove this ship is sitting on the ice.",
+  },
+  {
+    id: "PHA-01",
+    title: "Project Phaethon",
+    standing: "Disputed",
+    when: "2014 / 2015",
+    where: "Rescue briefing",
+    crew: "Names Baker as a survivor",
+    detail:
+      "A proposal to go back. The year on the cover does not match the year in the index. Treating him as alive is not proof he came home. No launch is confirmed. No second passenger is on this plate.",
+  },
+  {
+    id: "ALT-CABIN-01",
+    title: "Cabin copy",
+    standing: "Disputed",
+    when: "Date uncertain",
+    where: "Competing outcome",
     crew: "Baker",
     detail:
-      "Says Baker held the Keys in the cabin and bled out. The plate is cracked. Kept because it will not be thrown out, not because it replaces the roll.",
+      "In this telling Baker does not leave the ship alive. It competes with the pod report. It does not replace the survivor register.",
   },
   {
-    id: "europa",
-    title: "Europa wreck survey",
-    when: "2012",
-    where: "Rescue party",
-    crew: "Bodies not recovered",
-    detail:
-      "Power was already dead when they boarded. Keys still in the vents. Watkins’s suit is there. Algo’s locker is empty. A sample probe returns in 2013 with the same gap.",
-  },
-  {
-    id: "phaethon",
-    title: "Project Phaethon",
-    when: "After Baker is confirmed",
-    where: "Recovery briefing",
-    crew: "Baker, living; four still out there",
-    detail:
-      "Proposal to go back for the missing. Baker is the witness. He refuses to describe the second life sign in the pod.",
-  },
-  {
-    id: "sc84",
+    id: "ALT-SC84",
     title: "Manifest SC-84",
-    when: "Undated, corrupted",
-    where: "Same stack as the recorder",
-    crew: "Eight names, three of them not on the portrait",
+    standing: "Other account",
+    when: "2011 variant",
+    where: "Another vessel",
+    crew: "Eight names. Not a correction of the five.",
     detail:
-      "Adds Charlie Guzman, Nicholas Stewart, and Cory Williams. Says those three and Baker reach a pod and are listed unknown. The header is scratched. Treat as a bad copy until a second source appears.",
+      "Eight names: the five on the portrait, plus Charlie Guzman, Nicholas Stewart, and Cory Williams. A secondary note puts Baker, Guzman, and Stewart in a pod, fates unresolved. Williams is on the crew list, not confirmed in that pod. Until the vessel is established, none of the extra names enter the Odyssey 9 casualty roll.",
   },
   {
-    id: "future",
-    title: "Fragment 2167",
-    when: "17 Oct 2167, as written",
-    where: "Loose tape in the 2016 crate",
-    crew: "A voice filed under Joe",
+    id: "XENO-KEI",
+    title: "Entity observations",
+    standing: "Unverified",
+    when: "Undated",
+    where: "Mixed reports",
+    crew: "Keys, Keis, Kies. One register.",
     detail:
-      "One sentence: “I killed everybody.” The date is impossible for a tape pulled out of the ocean in 2016. It stays in the drawer anyway.",
+      "Hostile key-like beings are tied to the loss. Spelling changes are aliases, not new species. The audio does not settle a body. Vocal imitation is reported. A physical duplicate is a separate claim.",
+  },
+  {
+    id: "XENO-TTT",
+    title: "Single-entity note",
+    standing: "Unverified",
+    when: "Undated",
+    where: "Triple T file",
+    crew: "Unattributed",
+    detail:
+      "One impersonating entity instead of a swarm. The 07:30 voice may not be Waldron. Filed as a question. It is not the working conclusion.",
+  },
+  {
+    id: "FTR-2167",
+    title: "Fragment 2167",
+    standing: "Anomaly",
+    when: "17 Oct 2167, or the day is redacted",
+    where: "External annex",
+    crew: "A voice using Joe’s name",
+    detail:
+      "Chronology validation failed. Another version of Joe, in one telling, claims the deaths. The year has not been accepted as a date of acquisition. The tape was not pulled out of the Pacific in 2016. Cause of the impossible stamp is unknown. It stays in the annex.",
   },
 ];
 
 export const KIES_FORMS = [
   {
-    name: "Keys",
-    look: "The name on the chase files from before launch. Brass keys with faces. They already knew Algo.",
+    name: "One register",
+    look: "Keys, Keis, and Kies are aliases on the same file. A change of spelling does not identify a second organism.",
   },
   {
-    name: "Keis",
-    look: "The spelling on the casualty roll and the boarding report. Same creatures.",
+    name: "What the audio shows",
+    look: "A chant, and speech that copies the crew. Whether any of it is a message is unresolved. The sound does not settle what they look like.",
   },
   {
-    name: "Kies",
-    look: "Waldron’s spelling in the science log, letter by letter. K-I-E-S. He thought the distinction mattered.",
+    name: "What the plates show",
+    look: "Some plates draw a red swarm. Others draw brass or gold keys, sometimes with faces. Both stay in the drawer. The tape alone certifies neither picture.",
   },
   {
-    name: "In the vents",
-    look: "Red, in a swarm, moving as one body. A chant under the alarms. This is what the recorder caught on the 27th.",
+    name: "How they got in",
+    look: "The evacuation reel reports them in compartments and vents. The 24 August notes report coordinated movement under the ice. A single mind behind that movement is unverified. The way in is not settled.",
   },
   {
-    name: "On the wreck",
-    look: "The 2012 party describes them one at a time, living brass, hunting whoever is left in a corridor.",
+    name: "Copies",
+    look: "A copied voice and a copied body are different claims. Keep them apart. The 07:30 voice resembling Waldron is not, by itself, proof of either.",
   },
   {
-    name: "What they are",
-    look: "A xenology note in the crate says they are 29 to 30 million years old and come from a place the note calls planet Keys, four light-years out. They mimic the dead. That note is unsigned.",
+    name: "Age and origin",
+    look: "An unsigned note guesses twenty-nine to thirty million years, and a world it calls planet Keys, about four light-years out. No dating method is attached. Other notes put them on Europa or another Jovian moon. None of this is a finding. A late file adds a related type called LOKS. It is not required for this incident. Triple T, one impersonator instead of a swarm, remains unverified.",
   },
 ];
 
 export const RECORDER_LINES = [
   {
     line: "They move together like they’re thinking.",
-    who: "Forrest Waldron, science log",
-    source: "24 August 2011, Europa ice",
+    who: "Forrest Waldron, science notes",
+    source: "24 August 2011. Movement under the ice. No sample attached.",
   },
   {
     line: "They’re in the vents.",
     who: "Darren Watkins, evacuation order",
-    source: "27 August 2011, four-minute recording",
+    source: "27 August 2011. Evacuation reel. Not the 07:30 fragment.",
   },
   {
     line: "Hello.",
     who: "Joe Bartolozzi",
-    source: "After he goes looking for Watkins. Nothing follows.",
+    source: "Heard on some editions of the reel. Not on every tape.",
   },
   {
     line: "The keys are taking me.",
     who: "Mateo O. Algo",
-    source: "Corridor, same night",
+    source: "Evacuation reel, corridor. What he knew before that is unverified.",
   },
   {
     line: "I got the gun. Reloading.",
     who: "Case Baker",
-    source: "Last clear words before the pod separates",
+    source: "Some editions, as he makes for the pod. The working record certifies the pod.",
   },
   {
     line: "The keys, spelled K-I-E-S.",
     who: "Forrest Waldron",
-    source: "Control room, just before the 7:30 call",
+    source: "Science notes. A spelling, not a second creature.",
   },
   {
     line: "Help! The keys are chasing me!",
     who: "Unidentified",
-    source: "1965 box, kept with the 2011 recorder",
+    source: "1965. Ship and speaker unknown. Not tied to this crew.",
   },
   {
     line: "I’m still out here.",
-    who: "Filed as Baker",
-    source: "Pod channel, voice print dirty",
+    who: "Filed under Baker. Identity open.",
+    source: "A later signal. Not in the April 2016 crate. The voice print is not clean.",
   },
   {
     line: "I killed everybody.",
-    who: "Filed as Bartolozzi",
-    source: "Fragment dated 17 October 2167",
+    who: "A voice using Bartolozzi’s name",
+    source: "Annex. Dated 17 October 2167, or the day is redacted. Not recovered in 2016.",
   },
 ];

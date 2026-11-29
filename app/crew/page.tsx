@@ -5,7 +5,7 @@ import { DOSSIERS } from "@/lib/lore";
 function stampFor(id: string) {
   if (id === "caseoh") return "Survived";
   if (id === "joe" || id === "algo") return "Missing";
-  return "Deceased";
+  return "Presumed";
 }
 
 export default function CrewPage() {
@@ -14,9 +14,9 @@ export default function CrewPage() {
       <header className="mb-6 max-w-3xl">
         <h1 className="tape-title text-5xl">Casualty roll</h1>
         <p className="mt-2">
-          Five people left on Odyssey 9. Watkins commanded. Waldron kept the science
-          log. Bartolozzi ran the ship. Algo was the payload the Keys already wanted.
-          Baker is the only one the casualty roll sends home.
+          Five people are on the Odyssey 9 portrait. Watkins commanded. Waldron kept
+          the science log. Bartolozzi ran the ship. Algo is the mission specialist.
+          Baker is the only name the survivor roll carries forward. His return is blank.
         </p>
       </header>
       <div className="grid gap-4">
@@ -76,10 +76,12 @@ export default function CrewPage() {
         <div>
           <h2 className="kicker">The Keys</h2>
           <p className="mt-2">
-            They had Algo’s name before the launch. On 27 August they came through the
-            vents in a swarm, red, chanting. The wreck party later describes them one at
-            a time, as living brass. Keys, keis, and kies are the same hostile. Waldron
-            spelled it K-I-E-S so the next log would not split the file.
+            Keys, Keis, and Kies are one name on this register. A change of spelling
+            is not a second creature. The evacuation reel reports them inside the ship.
+            Some plates draw a red swarm. Others draw living brass. The tape does not
+            choose. The Europa wreck plates are a different account of the ship, and
+            they do not amend this roll. An unsigned note guesses their age and a
+            homeworld. That note is not a finding.
           </p>
         </div>
       </section>
