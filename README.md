@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bureau d’intake Jupiter 2011
 
-## Getting Started
+Portail de **demandes de service** (TP Architecture et gouvernance). L’interface, en anglais, traite un corpus fictionnel de novembre 2026 dont les versions se contredisent. La documentation d’architecture est en français dans [`docs/fr/`](docs/fr/). Les sources du corpus sont dans [`docs/fr/annexe-sources-fiction.md`](docs/fr/annexe-sources-fiction.md).
 
-First, run the development server:
+Ce n’est pas une mission NASA. Le seul lancement vers Jupiter en août 2011 est la sonde automatique Juno.
+
+## Exécution locale
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir [http://localhost:3000](http://localhost:3000). Changer de rôle via le sélecteur en-tête (`EMPLOYEE`, `AGENT`, `SUPERVISOR`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vérifications (alignées CI)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run format:check
+npm run lint
+npm test
+npm run build
+```
 
-## Learn More
+## Structure hexagonale
 
-To learn more about Next.js, take a look at the following resources:
+- `src/domain` — règles métier (sans Next/SQL/React)
+- `src/application` — cas d’utilisation et ports
+- `src/infrastructure` — adaptateurs et composition
+- `app/` — UI + API (adaptateur HTTP)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Livrables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Document           | Chemin                                      |
+| ------------------ | ------------------------------------------- |
+| Fiche conception   | `docs/fr/livrable-1-fiche-conception.md`    |
+| Contrats           | `docs/fr/livrable-2-contrats.md`            |
+| ADR idempotence    | `docs/fr/livrable-5-adr-001-idempotence.md` |
+| Pipeline CI        | `docs/fr/ci-pipeline.md`                    |
+| Diagrammes Mermaid | `docs/fr/diagrammes/`                       |
 
-## Deploy on Vercel
+## Images équipage
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Placer des JPEG dans `public/crew/` (`ishowspeed.jpg`, `caseoh.jpg`, etc.) ou laisser le repli `unavatar.io` configuré dans `components/CrewImage.tsx`.

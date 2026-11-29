@@ -1,0 +1,27 @@
+sequenceDiagram
+  participant E as Employe_UI
+  participant API as API_HTTP
+  participant UC as UseCase
+  participant D as Domaine
+  participant R as Repository
+  E->>API: POST create
+  API->>UC: createServiceRequest
+  UC->>D: regles creation
+  UC->>R: save
+  R-->>UC: ok
+  UC-->>API: ServiceRequest
+  API-->>E: 200
+  participant A as Agent_UI
+  A->>API: PATCH assign
+  API->>UC: assign
+  UC->>D: assign + ASSIGNED
+  UC->>R: save
+  A->>API: PATCH status IN_PROGRESS
+  API->>UC: changeStatus + idempotency
+  UC->>D: transition
+  UC->>R: save
+  participant S as Superviseur_UI
+  S->>API: PATCH status CLOSED
+  API->>UC: changeStatus CLOSE_REQUEST
+  UC->>D: CLOSED
+  UC->>R: save

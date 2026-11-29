@@ -1,0 +1,35 @@
+import { CrtShell } from "@/components/CrtShell";
+import { TapePlayer } from "@/components/TapePlayer";
+import { RECORDER_LINES } from "@/lib/lore";
+
+export default function BlackBoxPage() {
+  return (
+    <CrtShell>
+      <header className="mb-6">
+        <p className="kicker">FLT 14A</p>
+        <h1 className="tape-title mt-2 text-5xl sm:text-6xl">THE RECORDER</h1>
+        <p className="mt-3 max-w-2xl text-white/70">
+          Two tapes from the crate. The short one is the final audio log. The long one
+          is the roll: deceased, deceased, deceased, then Baker reloading.
+        </p>
+      </header>
+      <TapePlayer />
+      <section className="panel mt-6">
+        <h2 className="kicker">Lines on the tape</h2>
+        <ol className="mt-4 space-y-4">
+          {RECORDER_LINES.map((entry, index) => (
+            <li key={entry.line} className="border-l-2 border-[#ff1a1a] pl-4">
+              <p className="font-[family-name:var(--font-crt)] text-xs tracking-[0.2em] text-[#ff1a1a]">
+                LOG {String(index + 1).padStart(2, "0")}
+              </p>
+              <p className="tape-title text-3xl">“{entry.line}”</p>
+              <p className="text-sm text-white/70">
+                {entry.who} · {entry.source}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </CrtShell>
+  );
+}

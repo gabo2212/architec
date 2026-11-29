@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="t d">
+  <title id="t">O. Algo dossier plate</title>
+  <desc id="d">Text plate. The original caricature is not drawn.</desc>
+  <rect width="240" height="280" fill="#10131a"/>
+  <rect x="16" y="16" width="208" height="248" fill="none" stroke="#ffb000" stroke-width="2"/>
+  <text x="120" y="78" text-anchor="middle" fill="#ff4d4d" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">CHARACTER</text>
+  <text x="120" y="124" text-anchor="middle" fill="#f3e6c4" font-family="ui-monospace, monospace" font-size="28">O. ALGO</text>
+  <text x="120" y="156" text-anchor="middle" fill="#ffb000" font-family="ui-monospace, monospace" font-size="16">also Mateo</text>
+  <text x="120" y="196" text-anchor="middle" fill="#b7ab90" font-family="ui-sans-serif, sans-serif" font-size="12">Caricature not reproduced</text>
+  <text x="120" y="220" text-anchor="middle" fill="#b7ab90" font-family="ui-sans-serif, sans-serif" font-size="12">Catchphrase: "o algo"</text>
+</svg>

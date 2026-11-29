@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph transport [Transport_UI]
+    UI[Next_js_App]
+    API[Route_Handlers]
+  end
+  subgraph application [Application]
+    UC[Use_Cases]
+    DOM[Domain_ServiceRequest]
+  end
+  subgraph ports_layer [Ports]
+    REPO[RequestRepository]
+    AUTH[AuthorizationService]
+    IDEM[IdempotencyStore]
+  end
+  subgraph adapters [Adaptateurs]
+    MEM[InMemoryRepository]
+    RBAC[StaticRoleAuthorization]
+    IDMEM[InMemoryIdempotency]
+  end
+  UI --> API
+  API --> UC
+  UC --> DOM
+  UC --> REPO
+  UC --> AUTH
+  UC --> IDEM
+  REPO --> MEM
+  AUTH --> RBAC
+  IDEM --> IDMEM
