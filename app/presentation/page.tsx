@@ -72,11 +72,20 @@ function Title() {
       title="Un bureau de demandes, habillé en mission perdue"
       say="L’écran raconte une histoire. En dessous, c’est un portail de demandes. Les règles sont à une seule place, et le site peut pas les contourner."
     >
-      <p className="max-w-4xl text-2xl leading-snug text-white/80 md:text-3xl">
-        Odyssey 9 part vers Jupiter en 2011. L’enregistreur sort du Pacifique en
-        2016. L’application, c’est le bureau qui classe ces demandes, et qui refuse
-        tout ce que les règles permettent pas.
-      </p>
+      <div className="grid h-full min-h-0 items-center gap-6 lg:grid-cols-[1.3fr_1fr]">
+        {/* The supplied portrait is the opening image. It stays uncropped. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/presentation/equipage.png"
+          alt="Cinq membres d’Odyssey 9 en combinaison, de gauche à droite Mateo, Joe, Case, Forrest et Darren"
+          className="max-h-[58vh] w-full object-contain"
+        />
+        <p className="text-2xl leading-snug text-white/80 md:text-3xl">
+          Odyssey 9 part vers Jupiter en 2011. L’enregistreur sort du Pacifique en
+          2016. L’application, c’est le bureau qui classe ces demandes, et qui refuse
+          tout ce que les règles permettent pas.
+        </p>
+      </div>
     </Slide>
   );
 }
