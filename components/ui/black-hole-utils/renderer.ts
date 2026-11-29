@@ -115,7 +115,7 @@ export function createRenderer(options: RendererOptions) {
     resize({
       width: rect.width,
       height: rect.height,
-      dpr: Math.min(1.6, Math.max(1, window.devicePixelRatio || 1)),
+      dpr: Math.min(2, Math.max(1, window.devicePixelRatio || 1)),
     });
   };
 
@@ -166,7 +166,7 @@ export function createRenderer(options: RendererOptions) {
     }
 
     gpu = nextGpu;
-    canvasSurface = surface(gpu, options.canvas, { dpr: [1, 1.6] });
+    canvasSurface = surface(gpu, options.canvas, { dpr: [1, 2] });
     targets = createTargets(gpu, canvasSurface.size);
     effects = createEffects(gpu, targets);
     setBindings(effects, targets);

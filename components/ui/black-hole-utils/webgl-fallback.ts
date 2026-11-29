@@ -6,7 +6,7 @@
 
 const STILL_TIME = 2.4;
 const STILL_POINTER: readonly [number, number] = [0, 0.05];
-const MAX_EDGE = 640;
+const MAX_DPR = 2;
 
 const VERT = `#version 300 es
 out vec2 vUv;
@@ -85,7 +85,7 @@ vec3 starField(vec3 direction) {
   float glow = smoothstep(radius * 4.0, 0.0, length(local)) * step(0.997, seed) * 0.35;
   float temperature = hash21(cell + vec2(17.0, 29.0));
   vec3 tint = mix(vec3(0.48, 0.65, 1.0), vec3(1.0, 0.72, 0.42), temperature);
-  return tint * (point * (2.4 + seed * 4.0) + glow * 1.6);
+  return tint * (point * (1.5 + seed * 3.0) + glow);
 }
 
 vec4 volumeSample(vec3 point, vec3 rayVelocity) {
@@ -150,27 +150,25 @@ void main() {
   vec3 accumulated = vec3(0.0);
   float transmittance = 1.0;
   bool escaped = false;
-  float closest = 1e9;
 
-  for (int stepIndex = 0; stepIndex < 96; stepIndex++) {
+  for (int stepIndex = 0; stepIndex < 256; stepIndex++) {
     float radius = length(position);
-    closest = min(closest, radius);
     if (radius < HORIZON * 1.015) break;
     if (radius > 24.0 && stepIndex > 24 && dot(position, velocity) > 0.0) {
       escaped = true;
       break;
     }
 
-    float stepSize = clamp((radius - HORIZON) * 0.08, 0.02, 0.28);
+    float stepSize = clamp((radius - HORIZON) * 0.07, 0.016, 0.24);
     float rxz = length(position.xz);
     if (rxz > ISCO - 0.6 && rxz < DISK_OUTER + 0.6) {
       float slab = mix(0.05, 0.24, smoothstep(ISCO, DISK_OUTER, rxz));
       float vy = max(abs(velocity.y), 0.001);
       float band = slab * 3.0;
       float ay = abs(position.y);
-      if (ay < band) stepSize = min(stepSize, (slab * 0.45) / vy);
+      if (ay < band) stepSize = min(stepSize, (slab * 0.4) / vy);
       else if (position.y * velocity.y < 0.0) stepSize = min(stepSize, (ay - band) / vy);
-      stepSize = max(stepSize, 0.006);
+      stepSize = max(stepSize, 0.004);
     }
 
     vec3 previousPosition = position;
@@ -192,11 +190,6 @@ void main() {
   }
 
   if (escaped) accumulated += starField(velocity) * transmittance;
-
-  float photon = exp(-pow((closest - 1.5) / 0.045, 2.0));
-  if (closest > HORIZON * 1.02 && closest < 2.15) {
-    accumulated += vec3(1.0, 0.78, 0.42) * photon * 0.42 * transmittance;
-  }
 
   vec3 color = accumulated;
   if (uHdr < 0.5) {
@@ -365,14 +358,9 @@ export function createWebGLBlackHole(canvas: HTMLCanvasElement): {
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 1 || rect.height < 1) return;
 
-    let width = Math.max(1, Math.floor(rect.width));
-    let height = Math.max(1, Math.floor(rect.height));
-    const edge = Math.max(width, height);
-    if (edge > MAX_EDGE) {
-      const scale = MAX_EDGE / edge;
-      width = Math.max(1, Math.floor(width * scale));
-      height = Math.max(1, Math.floor(height * scale));
-    }
+    const dpr = Math.min(MAX_DPR, Math.max(1, window.devicePixelRatio || 1));
+    const width = Math.max(1, Math.floor(rect.width * dpr));
+    const height = Math.max(1, Math.floor(rect.height * dpr));
 
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
