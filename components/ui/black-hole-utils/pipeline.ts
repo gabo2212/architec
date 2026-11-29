@@ -12,16 +12,16 @@ import blackHoleWgsl from "./black-hole.wgsl";
 import blurWgsl from "./blur.wgsl";
 import brightPassWgsl from "./bright-pass.wgsl";
 import compositeWgsl from "./composite.wgsl";
+import { BLOOM_SCALE } from "./resolution";
 
 type Output = Surface | Target;
 export type Orbit = readonly [number, number];
 
 const CLEAR = [0, 0, 0, 1] as const;
+// One separable Gaussian. Quarter-resolution texels already cover the old wide cascade.
 const BLURS = [
-  { direction: [1, 0], radius: 1 },
-  { direction: [0, 1], radius: 1 },
-  { direction: [1, 0], radius: 2.4 },
-  { direction: [0, 1], radius: 2.4 },
+  { direction: [1, 0], radius: 1.6 },
+  { direction: [0, 1], radius: 1.6 },
 ] as const;
 
 export function createEffects(gpu: Gpu, targets: Targets) {
@@ -52,10 +52,9 @@ export function createEffects(gpu: Gpu, targets: Targets) {
 type Effects = ReturnType<typeof createEffects>;
 
 export function createTargets(gpu: Gpu, size: readonly [number, number]) {
-  const height = Math.min(360, size[1]);
   const bloom: [number, number] = [
-    Math.max(1, Math.round((height * size[0]) / size[1])),
-    height,
+    Math.max(1, Math.round(size[0] * BLOOM_SCALE)),
+    Math.max(1, Math.round(size[1] * BLOOM_SCALE)),
   ];
   let scene: Target | undefined;
   let bloomA: Target | undefined;

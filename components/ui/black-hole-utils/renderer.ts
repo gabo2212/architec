@@ -20,6 +20,7 @@ import {
   setBindings,
   type Orbit,
 } from "./pipeline";
+import { cappedBackingStore } from "./resolution";
 
 interface RendererOptions {
   canvas: HTMLCanvasElement;
@@ -28,7 +29,6 @@ interface RendererOptions {
 interface RenderSize {
   width: number;
   height: number;
-  dpr: number;
 }
 
 const STILL_TIME = 2.4;
@@ -48,8 +48,12 @@ export function createRenderer(options: RendererOptions) {
   let loop: FrameLoopHandle | undefined;
   let webgl: { dispose: () => void } | undefined;
   let reduceMotion = false;
+  let pageHidden =
+    typeof document !== "undefined" && document.visibilityState === "hidden";
+  let onVisibility: (() => void) | undefined;
   let motionQuery: MediaQueryList | undefined;
   let gpuClock: Clock | undefined;
+  let lastPixels: readonly [number, number] | undefined;
 
   const paint = (currentFrame: Frame) => {
     if (disposed || !effects || !targets || !canvasSurface) return;
@@ -63,11 +67,17 @@ export function createRenderer(options: RendererOptions) {
     if (disposed || !gpu || !effects || !targets || !canvasSurface) return;
     loop?.stop();
     loop = undefined;
+    if (pageHidden) return;
     if (reduceMotion) {
       frame(gpu, paint);
       return;
     }
     loop = frameLoop(gpu, paint);
+  };
+
+  const onVisibilityChange = () => {
+    pageHidden = document.visibilityState === "hidden";
+    present();
   };
 
   const onMotionChange = () => {
@@ -80,22 +90,30 @@ export function createRenderer(options: RendererOptions) {
     const size = pendingSize;
     pendingSize = undefined;
     if (disposed || !size || !gpu || !effects || !targets || !canvasSurface) return;
+    if (
+      lastPixels &&
+      lastPixels[0] === size.width &&
+      lastPixels[1] === size.height &&
+      canvasSurface.size[0] === size.width &&
+      canvasSurface.size[1] === size.height
+    ) {
+      return;
+    }
 
     try {
       const previousTargets = targets;
-      const nextTargets = createTargets(gpu, [
-        Math.max(1, Math.round(size.width * size.dpr)),
-        Math.max(1, Math.round(size.height * size.dpr)),
-      ]);
+      const nextTargets = createTargets(gpu, [size.width, size.height]);
 
       try {
         setBindings(effects, nextTargets);
+        canvasSurface.resize([size.width, size.height]);
       } catch (error) {
         destroyTargets(nextTargets);
         throw error;
       }
 
       targets = nextTargets;
+      lastPixels = [size.width, size.height];
       destroyTargets(previousTargets);
       if (reduceMotion) present();
     } catch (error) {
@@ -112,11 +130,12 @@ export function createRenderer(options: RendererOptions) {
 
   const measure = () => {
     const rect = options.canvas.getBoundingClientRect();
-    resize({
-      width: rect.width,
-      height: rect.height,
-      dpr: Math.min(2, Math.max(1, window.devicePixelRatio || 1)),
-    });
+    const [width, height] = cappedBackingStore(
+      rect.width,
+      rect.height,
+      window.devicePixelRatio || 1,
+    );
+    resize({ width, height });
   };
 
   const onWindowResize = () => {
@@ -135,6 +154,10 @@ export function createRenderer(options: RendererOptions) {
     }
     if (motionQuery) motionQuery.removeEventListener("change", onMotionChange);
     motionQuery = undefined;
+    if (onVisibility) {
+      document.removeEventListener("visibilitychange", onVisibility);
+      onVisibility = undefined;
+    }
     input?.dispose();
     input = undefined;
     loop?.stop();
@@ -166,8 +189,19 @@ export function createRenderer(options: RendererOptions) {
     }
 
     gpu = nextGpu;
-    canvasSurface = surface(gpu, options.canvas, { dpr: [1, 2] });
+    const rect = options.canvas.getBoundingClientRect();
+    const initialSize = cappedBackingStore(
+      rect.width,
+      rect.height,
+      window.devicePixelRatio || 1,
+    );
+    canvasSurface = surface(gpu, options.canvas, {
+      autoResize: false,
+      dpr: 1,
+      size: initialSize,
+    });
     targets = createTargets(gpu, canvasSurface.size);
+    lastPixels = [canvasSurface.size[0], canvasSurface.size[1]];
     effects = createEffects(gpu, targets);
     setBindings(effects, targets);
     await prewarm(effects, targets, canvasSurface);
@@ -176,6 +210,8 @@ export function createRenderer(options: RendererOptions) {
     motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     reduceMotion = motionQuery.matches;
     motionQuery.addEventListener("change", onMotionChange);
+    onVisibility = onVisibilityChange;
+    document.addEventListener("visibilitychange", onVisibility);
 
     input = installOrbitInput(options.canvas);
     observer =

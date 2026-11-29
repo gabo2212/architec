@@ -29,7 +29,7 @@ fn fbm(p0: vec2f) -> f32 {
   var p = p0;
   var value = 0.0;
   var amplitude = 0.5;
-  for (var i = 0; i < 4; i++) {
+  for (var i = 0; i < 3; i++) {
     value += amplitude * noise(p);
     p = mat2x2f(1.6, 1.2, -1.2, 1.6) * p;
     amplitude *= 0.5;
@@ -120,15 +120,18 @@ fn volumeSample(point: vec3f, rayVelocity: vec3f) -> vec4f {
   var transmittance = 1.0;
   var escaped = false;
 
-  for (var stepIndex = 0; stepIndex < 256; stepIndex++) {
+  for (var stepIndex = 0; stepIndex < 128; stepIndex++) {
     let radius = length(position);
     if (radius < HORIZON * 1.015) { break; }
-    if (radius > 24.0 && stepIndex > 24 && dot(position, velocity) > 0.0) {
+    if (radius > 24.0 && stepIndex > 16 && dot(position, velocity) > 0.0) {
       escaped = true; break;
     }
 
-    // Step finer near the horizon where the geodesic curves hardest.
-    var stepSize = clamp((radius - HORIZON) * 0.07, 0.016, 0.24);
+    // Long strides through empty space; fine steps inside the photon sphere.
+    var stepSize = clamp((radius - HORIZON) * 0.07, 0.018, 0.22);
+    if (radius > 6.0) {
+      stepSize = clamp(0.045 * radius, 0.28, 0.5);
+    }
 
     // Cap steps near the thin disk so rays cannot skip its slab.
     let rxz = length(position.xz);
@@ -142,7 +145,7 @@ fn volumeSample(point: vec3f, rayVelocity: vec3f) -> vec4f {
       } else if (position.y * velocity.y < 0.0) {
         stepSize = min(stepSize, (ay - band) / vy);
       }
-      stepSize = max(stepSize, 0.004);
+      stepSize = max(stepSize, 0.008);
     }
 
     let previousPosition = position;
@@ -161,6 +164,7 @@ fn volumeSample(point: vec3f, rayVelocity: vec3f) -> vec4f {
       let absorbed = 1.0 - exp(-opticalDepth);
       accumulated += volume.rgb * transmittance * absorbed / max(volume.a, 0.001);
       transmittance *= exp(-opticalDepth);
+      if (transmittance < 0.008) { break; }
     }
   }
 

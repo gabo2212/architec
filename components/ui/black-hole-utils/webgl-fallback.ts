@@ -4,9 +4,10 @@
  * Used only when WebGPU init fails, before the canvas context is claimed.
  */
 
+import { BLOOM_SCALE, cappedBackingStore } from "./resolution";
+
 const STILL_TIME = 2.4;
 const STILL_POINTER: readonly [number, number] = [0, 0.05];
-const MAX_DPR = 2;
 
 const VERT = `#version 300 es
 out vec2 vUv;
@@ -58,7 +59,7 @@ float fbm(vec2 p0) {
   vec2 p = p0;
   float value = 0.0;
   float amplitude = 0.5;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 3; i++) {
     value += amplitude * noise(p);
     p = mat2(1.6, 1.2, -1.2, 1.6) * p;
     amplitude *= 0.5;
@@ -151,15 +152,17 @@ void main() {
   float transmittance = 1.0;
   bool escaped = false;
 
-  for (int stepIndex = 0; stepIndex < 256; stepIndex++) {
+  for (int stepIndex = 0; stepIndex < 128; stepIndex++) {
     float radius = length(position);
     if (radius < HORIZON * 1.015) break;
-    if (radius > 24.0 && stepIndex > 24 && dot(position, velocity) > 0.0) {
+    if (radius > 24.0 && stepIndex > 16 && dot(position, velocity) > 0.0) {
       escaped = true;
       break;
     }
 
-    float stepSize = clamp((radius - HORIZON) * 0.07, 0.016, 0.24);
+    float stepSize = radius > 6.0
+      ? clamp(0.045 * radius, 0.28, 0.5)
+      : clamp((radius - HORIZON) * 0.07, 0.018, 0.22);
     float rxz = length(position.xz);
     if (rxz > ISCO - 0.6 && rxz < DISK_OUTER + 0.6) {
       float slab = mix(0.05, 0.24, smoothstep(ISCO, DISK_OUTER, rxz));
@@ -168,7 +171,7 @@ void main() {
       float ay = abs(position.y);
       if (ay < band) stepSize = min(stepSize, (slab * 0.4) / vy);
       else if (position.y * velocity.y < 0.0) stepSize = min(stepSize, (ay - band) / vy);
-      stepSize = max(stepSize, 0.004);
+      stepSize = max(stepSize, 0.008);
     }
 
     vec3 previousPosition = position;
@@ -186,6 +189,7 @@ void main() {
       float absorbed = 1.0 - exp(-opticalDepth);
       accumulated += volume.rgb * transmittance * absorbed / max(volume.a, 0.001);
       transmittance *= exp(-opticalDepth);
+      if (transmittance < 0.008) break;
     }
   }
 
@@ -267,10 +271,8 @@ void main() {
 `;
 
 const BLUR_PASSES = [
-  { direction: [1, 0] as const, radius: 1 },
-  { direction: [0, 1] as const, radius: 1 },
-  { direction: [1, 0] as const, radius: 2.4 },
-  { direction: [0, 1] as const, radius: 2.4 },
+  { direction: [1, 0] as const, radius: 1.6 },
+  { direction: [0, 1] as const, radius: 1.6 },
 ];
 
 type Target = {
@@ -346,8 +348,8 @@ export function createWebGLBlackHole(canvas: HTMLCanvasElement): {
     destroyTarget(sceneTarget);
     destroyTarget(bloomA);
     destroyTarget(bloomB);
-    const bloomHeight = Math.min(360, height);
-    const bloomWidth = Math.max(1, Math.round((bloomHeight * width) / height));
+    const bloomWidth = Math.max(1, Math.round(width * BLOOM_SCALE));
+    const bloomHeight = Math.max(1, Math.round(height * BLOOM_SCALE));
     sceneTarget = makeTarget(gl, width, height);
     bloomA = makeTarget(gl, bloomWidth, bloomHeight);
     bloomB = makeTarget(gl, bloomWidth, bloomHeight);
@@ -358,9 +360,11 @@ export function createWebGLBlackHole(canvas: HTMLCanvasElement): {
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 1 || rect.height < 1) return;
 
-    const dpr = Math.min(MAX_DPR, Math.max(1, window.devicePixelRatio || 1));
-    const width = Math.max(1, Math.floor(rect.width * dpr));
-    const height = Math.max(1, Math.floor(rect.height * dpr));
+    const [width, height] = cappedBackingStore(
+      rect.width,
+      rect.height,
+      window.devicePixelRatio || 1,
+    );
 
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
@@ -434,11 +438,18 @@ export function createWebGLBlackHole(canvas: HTMLCanvasElement): {
     frame = 0;
     if (disposed) return;
     render(now);
-    if (!reduceMotion) frame = requestAnimationFrame(tick);
+    if (!reduceMotion && document.visibilityState !== "hidden") {
+      frame = requestAnimationFrame(tick);
+    }
   };
 
   const kick = () => {
     if (disposed) return;
+    if (document.visibilityState === "hidden") {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      return;
+    }
     if (reduceMotion) {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
@@ -453,7 +464,12 @@ export function createWebGLBlackHole(canvas: HTMLCanvasElement): {
     kick();
   };
 
+  const onVisibility = () => {
+    kick();
+  };
+
   motionQuery.addEventListener("change", onMotion);
+  document.addEventListener("visibilitychange", onVisibility);
   const observer =
     typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(kick);
   observer?.observe(canvas);
@@ -466,6 +482,7 @@ export function createWebGLBlackHole(canvas: HTMLCanvasElement): {
       if (frame) cancelAnimationFrame(frame);
       observer?.disconnect();
       motionQuery.removeEventListener("change", onMotion);
+      document.removeEventListener("visibilitychange", onVisibility);
       orbit.dispose();
       destroyTarget(sceneTarget);
       destroyTarget(bloomA);
