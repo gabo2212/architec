@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-const SLIDES = 10;
+const SLIDES = 8;
 
 export default function PresentationPage() {
   const [index, setIndex] = useState(0);
@@ -36,11 +36,9 @@ export default function PresentationPage() {
         {index === 2 && <Product />}
         {index === 3 && <Stack />}
         {index === 4 && <Layers />}
-        {index === 5 && <Path />}
-        {index === 6 && <States />}
-        {index === 7 && <People />}
-        {index === 8 && <Safety />}
-        {index === 9 && <Demo />}
+        {index === 5 && <States />}
+        {index === 6 && <People />}
+        {index === 7 && <Safety />}
       </div>
       <footer className="flex items-center justify-between gap-4 border-t border-white/15 px-8 py-3">
         <p className="font-[family-name:var(--font-crt)] text-sm tracking-[0.2em] text-[#ff1a1a]">
@@ -196,28 +194,6 @@ function Layers() {
   );
 }
 
-function Path() {
-  return (
-    <Slide
-      kicker="Une demande, du clic à la sauvegarde"
-      title="Descends le dessin, bande par bande"
-      say="Lis pas chaque flèche. Nomme les cinq bandes. Vert : ça passe. Pointillé rouge : c’est refusé. Les cadenas, c’est la prochaine diapo."
-    >
-      <Split
-        notes={[
-          ["Création", "Reeves envoie un titre et une description. Le cas d’utilisation crée une demande NEW et la sauve. Réponse 200."],
-          ["Hale la fait avancer", "L’affectation la met ASSIGNED. Le changement d’état repasse par la même chaîne : clé, droit, domaine, sauvegarde."],
-          ["Cole la ferme", "La bande Clôture, c’est lui. Le dessin montre le contrôle de rôle, puis le domaine, puis la sauvegarde."],
-          ["Lecture refusée", "Reeves ou Hale demandent un dossier clos. Pointillé rouge : 403. Cole reçoit 200."],
-          ["Dépôt mort", "Dernière bande. La sauvegarde a pas lieu. Réponse 503. La demande bouge pas."],
-        ]}
-        src="/presentation/parcours-demande.png"
-        alt="Séquence de la création à la clôture : Reeves crée, Hale avance, Cole ferme, une lecture close est refusée, un dépôt mort répond 503"
-      />
-    </Slide>
-  );
-}
-
 function States() {
   return (
     <Slide
@@ -258,8 +234,7 @@ function People() {
           est pas à lui.
         </Card>
         <Card title="Cole · superviseur">
-          Le même travail que Hale, plus le sceau. C’est le seul qui ouvre une
-          demande close et qui lit la note de scellement.
+          Le même travail que Hale, plus le sceau et l’ouverture d’une demande close.
         </Card>
       </div>
     </Slide>
@@ -280,41 +255,13 @@ function Safety() {
           résultat déjà sauvé, sans réécrire. Même clé, autre état : conflit, 409.
           Une commande refusée brûle pas la clé.
         </Card>
-        <Card title="Ce qui le prouve">
-          Vitest couvre la création valide, le titre vide, le saut interdit, l’agent
-          qui veut fermer, la demande absente, la commande répétée, le dépôt mort,
-          les notes cachées au commis, et le dossier clos lisible seulement par Cole.
-          À chaque push : installation, format, lint, tests, puis build. Un échec
-          bloque l’intégration. Git garde l’historique. Le pipeline exécute les
-          vérifications. Vercel publie main ensuite.
+        <Card title="La panne et le pipeline">
+          Couper l’enregistreur éteint le dépôt. Rien n’est écrit, la réponse est 503.
+          Vitest rejoue les règles déjà vues. À chaque push : installation, format,
+          lint, tests, puis build. Un échec bloque. Git garde l’historique. Vercel
+          publie main ensuite.
         </Card>
       </div>
-    </Slide>
-  );
-}
-
-function Demo() {
-  return (
-    <Slide
-      kicker="Cinq minutes dans la salle"
-      title="Quoi cliquer"
-      say="Garde cette diapo juste pour l’ordre. Ensuite va au bureau. Dis qui tu es avant de cliquer."
-    >
-      <ol className="space-y-2 text-xl md:text-2xl">
-        {[
-          "Ouvre le site. Le trou noir, c’est la porte. Entre dans l’incident.",
-          "Tu commences comme Reeves. Lis une demande. Les notes sont masquées. La baie 2 est absente.",
-          "Passe à Hale. La baie 2 apparaît. Prends une demande neuve, commence le journal, marque-la contenue.",
-          "Passe à Cole. Scelle cette demande. Ouvre la caisse du Pacifique, déjà scellée. Reeves et Hale peuvent pas.",
-          "Coupe l’enregistreur. Le tableau devient rouge, 503. Remets-le.",
-          "Si on demande l’équipage, ouvre Dossiers. Si on demande les papiers qui jurent, ouvre Fichiers.",
-        ].map((line, i) => (
-          <li key={line}>
-            <span className="mr-3 text-[#ff1a1a]">{i + 1}</span>
-            {line}
-          </li>
-        ))}
-      </ol>
     </Slide>
   );
 }
