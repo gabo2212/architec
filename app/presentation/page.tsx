@@ -48,7 +48,7 @@ export default function PresentationPage() {
         </p>
         <div className="flex gap-2">
           <button type="button" className="btn" onClick={() => go(index - 1)} disabled={index === 0}>
-            Back
+            Retour
           </button>
           <button
             type="button"
@@ -56,10 +56,10 @@ export default function PresentationPage() {
             onClick={() => go(index + 1)}
             disabled={index === SLIDES - 1}
           >
-            Next
+            Suivant
           </button>
         </div>
-        <p className="hidden text-sm text-white/50 sm:block">Arrows or space</p>
+        <p className="hidden text-sm text-white/50 sm:block">Flèches ou espace</p>
       </footer>
     </div>
   );
@@ -69,13 +69,13 @@ function Title() {
   return (
     <Slide
       kicker="TP Architecture et gouvernance"
-      title="A service desk wearing a lost mission"
-      say="Start here. The screen tells a space story. The software underneath is a normal request portal, built so the rules live in one place and the website cannot cheat them."
+      title="Un bureau de demandes, habillé en mission perdue"
+      say="L’écran raconte une histoire. En dessous, c’est un portail de demandes. Les règles sont à une seule place, et le site peut pas les contourner."
     >
       <p className="max-w-4xl text-2xl leading-snug text-white/80 md:text-3xl">
-        Odyssey 9 left for Jupiter in 2011. The recorder came out of the Pacific in
-        2016. This app is the desk that files what the crew asked for, and refuses
-        anything the rules do not allow.
+        Odyssey 9 part vers Jupiter en 2011. L’enregistreur sort du Pacifique en
+        2016. L’application, c’est le bureau qui classe ces demandes, et qui refuse
+        tout ce que les règles permettent pas.
       </p>
     </Slide>
   );
@@ -84,35 +84,35 @@ function Title() {
 function Lore() {
   return (
     <Slide
-      kicker="The story, in one pass"
-      title="Five people. One ship. The Keys."
-      say="Give them the story before the code. One working record. Other papers exist and disagree. The desk does not mix them."
+      kicker="L’histoire, en une passe"
+      title="Cinq personnes. Un vaisseau. Les Keys."
+      say="L’histoire d’abord. Un seul registre de travail. Les autres papiers existent, ils se contredisent, et le bureau les mélange pas."
     >
       <div className="grid gap-4 md:grid-cols-2">
-        <Card title="The working record">
-          Early 2011: Odyssey 9 leaves. Around July the ship turns toward Europa.
-          On 24 August, Waldron writes that the things under the ice move together.
-          27 August: evacuation. “They’re in the vents.” 28 August: a blank page.
-          29 August, 07:30: a distress call. Baker is reported into a pod. The ship
-          is reported lost toward Jupiter. On 9 September the pod drops off the
-          track. In April 2016 a fishing boat pulls the recorder out of the Pacific.
+        <Card title="Le registre retenu">
+          Début 2011 : départ d’Odyssey 9. Vers juillet, cap sur Europe. Le 24 août,
+          Waldron note que ce qu’il y a sous la glace bouge ensemble. 27 août :
+          évacuation, « They’re in the vents ». Le 28 : page blanche. Le 29 à 7 h 30 :
+          appel de détresse. Baker est signalé dans une capsule. Le vaisseau est
+          signalé perdu vers Jupiter. Le 9 septembre, la capsule sort du suivi. En
+          avril 2016, un bateau de pêche ramène l’enregistreur.
         </Card>
-        <Card title="Who is on the portrait">
-          Darren Watkins Jr. commanded. Forrest Waldron kept the science log. Joe
-          Bartolozzi ran the ship. Mateo O. Algo was the mission specialist the Keys
-          already knew. Case Baker is the only name the survivor roll carries
-          forward. His arrival home is blank. Nicholas Stewart stays on the ground.
-          He is not a passenger.
+        <Card title="Le portrait">
+          Watkins commande. Waldron tient le journal scientifique. Bartolozzi fait
+          tourner le vaisseau. Algo est le spécialiste que les Keys connaissaient
+          déjà. Baker est le seul nom que le registre des survivants garde. Son
+          retour à terre est vide. Nicholas Stewart reste au sol. C’est pas un
+          passager.
         </Card>
-        <Card title="The Keys">
-          Keys, Keis, and Kies are one hostile, three spellings. They board through
-          the vents. The desk does not treat age, homeworld, or a single drawing as
-          a finding.
+        <Card title="Les Keys">
+          Keys, Keis et Kies, c’est le même hostile, trois orthographes. Ils entrent
+          par les conduits. L’âge, la planète d’origine et un seul dessin comptent
+          pas comme une preuve.
         </Card>
-        <Card title="Papers that disagree">
-          A wreck survey, Project Phaethon, manifest SC-84, a cabin copy, and a
-          fragment dated 2167 stay in the crate. Each one is labeled as another
-          account. They do not overwrite the roll.
+        <Card title="Les papiers qui jurent">
+          Le relevé d’épave, le projet Phaethon, le manifeste SC-84, la copie de
+          cabine et le fragment daté 2167 restent dans la caisse. Chacun est étiqueté
+          comme un autre récit. Aucun remplace le registre.
         </Card>
       </div>
     </Slide>
@@ -122,20 +122,20 @@ function Lore() {
 function Product() {
   return (
     <Slide
-      kicker="What the course actually asked for"
-      title="A module that creates, assigns, and closes requests"
-      say="Say this clearly. The Jupiter story is the subject of the tickets. It is not a business rule. The rules are about requests."
+      kicker="Ce que le cours demandait"
+      title="Créer, affecter et fermer des demandes"
+      say="Jupiter, c’est le sujet des demandes. C’est pas une règle. Les règles portent sur les demandes."
     >
       <ol className="grid gap-3 text-xl md:grid-cols-2 md:text-2xl">
         {[
-          "Create a request",
-          "Open one by its id",
-          "List them, with a filter",
-          "Assign one to an agent",
-          "Move it through the allowed states",
-          "Add an internal note",
-          "Refuse a person who is not allowed",
-          "Say so, clearly, if the store is down",
+          "Créer une demande",
+          "Ouvrir une demande par son identifiant",
+          "Lister, avec un filtre",
+          "Affecter une demande à un agent",
+          "La faire avancer dans les états permis",
+          "Ajouter une note interne",
+          "Refuser la personne qui a pas le droit",
+          "Le dire clairement si le dépôt est mort",
         ].map((item, i) => (
           <li key={item} className="border border-white/15 bg-white/[0.03] px-4 py-3">
             <span className="mr-3 text-[#ff1a1a]">{i + 1}</span>
@@ -150,17 +150,17 @@ function Product() {
 function Stack() {
   return (
     <Slide
-      kicker="What it is built with"
-      title="One language, one site, tests beside it"
-      say="You do not need to defend every tool. Each box is one job. TypeScript is the language. Next.js is the website and the API. Vitest checks the rules. GitHub Actions runs those checks. Vercel hosts the site."
+      kicker="Avec quoi c’est bâti"
+      title="Une langue, un site, des tests à côté"
+      say="Chaque boîte a une job. TypeScript, c’est la langue. Next.js, c’est le site et l’API. Vitest vérifie les règles. GitHub Actions fait ces vérifications. Vercel héberge."
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Tool name="TypeScript" job="Types on the rules, the API, and the screens. Mistakes show up before you click." />
-        <Tool name="React" job="The screens: landing, desk, dossiers, files, recorder." />
-        <Tool name="Next.js" job="The site and the HTTP API in one project. Buttons call /api/requests." />
-        <Tool name="Tailwind" job="The black, white, and red look. Layout only. No rules live in CSS." />
-        <Tool name="Vitest" job="Tests that try to break the rules: empty title, illegal jump, wrong person, duplicate command, dead store." />
-        <Tool name="GitHub + Vercel" job="Every push to main is checked, then published at architec-sigma.vercel.app." />
+        <Tool name="TypeScript" job="Le type des règles, de l’API et des écrans. Les erreurs sortent avant le clic." />
+        <Tool name="React" job="Les écrans : entrée, bureau, dossiers, fichiers, enregistreur." />
+        <Tool name="Next.js" job="Le site et l’API dans le même projet. Les boutons appellent /api/requests." />
+        <Tool name="Tailwind" job="Le look noir, blanc et rouge. Juste la mise en page. Aucune règle dans le CSS." />
+        <Tool name="Vitest" job="Des tests qui essaient de casser les règles : titre vide, saut illégal, mauvaise personne, commande en double, dépôt mort." />
+        <Tool name="GitHub + Vercel" job="Chaque push sur main est vérifié, puis publié sur architec-sigma.vercel.app." />
       </div>
     </Slide>
   );
@@ -169,20 +169,19 @@ function Stack() {
 function Layers() {
   return (
     <Slide
-      kicker="How the code is split"
-      title="The rules sit in the middle. The website plugs in."
-      say="Read the left column top to bottom and point at the matching box. The pink box on the right is what happens when the save fails."
+      kicker="Comment le code est séparé"
+      title="Les règles sont au centre. Le site se branche."
+      say="Lis la colonne de gauche de haut en bas et pointe la boîte pareille. La boîte rose, c’est seulement l’échec. Le détail du 503 vient plus tard."
     >
       <Split
         notes={[
-          ["1. Screens and API", "The desk and /api/requests. They take the click and the JSON. They do not decide if a jump is legal."],
-          ["2. Use cases", "One function per job: create, assign, change status. Permission is checked here, before anything is saved."],
-          ["3. Domain", "The law. Empty title, illegal jump, closed file. This box does not import React or a database."],
-          ["4 and 5. Ports and adapters", "A port is a hole: “I need to save.” The adapter is today’s plug: memory. Swap it for SQL and the law stays."],
-          ["Pink box", "If the store refuses, nothing is written and the site answers 503."],
+          ["1. Écrans et API", "Le bureau et /api/requests. Ils prennent le clic et le JSON. Ils décident pas si le saut est légal."],
+          ["2. Cas d’utilisation", "Une fonction par job : créer, affecter, changer l’état. Le droit est vérifié ici, avant d’écrire."],
+          ["3. Domaine", "La loi. Titre vide, saut interdit, dossier clos. Cette boîte importe ni React ni une base de données."],
+          ["4 et 5. Ports et adaptateurs", "Un port, c’est un trou : « j’ai besoin de sauver ». L’adaptateur, c’est la prise d’aujourd’hui : la mémoire. On peut la changer pour du SQL sans réécrire la loi."],
         ]}
         src="/presentation/frontieres.png"
-        alt="Boundaries of the requests module: UI and API, use cases, domain, ports, adapters, and the failure path to HTTP 503"
+        alt="Frontières du module Demandes : interface, cas d’utilisation, domaine, ports, adaptateurs, et le chemin d’échec vers le 503"
       />
     </Slide>
   );
@@ -191,20 +190,20 @@ function Layers() {
 function Path() {
   return (
     <Slide
-      kicker="One request, from click to save"
-      title="Follow one file down the drawing"
-      say="You do not read every arrow. Tell the five bands. Green arrows are the happy path. Red dotted arrows are the refusals."
+      kicker="Une demande, du clic à la sauvegarde"
+      title="Descends le dessin, bande par bande"
+      say="Lis pas chaque flèche. Nomme les cinq bandes. Vert : ça passe. Pointillé rouge : c’est refusé. Les cadenas, c’est la prochaine diapo."
     >
       <Split
         notes={[
-          ["Create", "Reeves posts a title and a description. The use case builds a NEW file and saves it. Answer 200."],
-          ["Hale works it", "Assign makes it ASSIGNED. The next status call checks the key, the permission, then the lock: someone must already be assigned."],
-          ["Cole seals it", "Only the supervisor may send CLOSED, and only from RESOLVED. Then it is saved."],
-          ["Someone else opens it", "Reeves or Hale ask for a sealed file. The permission check says no. 403. Cole gets 200."],
-          ["The store is dead", "The save never happens. The API says 503. The file is unchanged."],
+          ["Création", "Reeves envoie un titre et une description. Le cas d’utilisation crée une demande NEW et la sauve. Réponse 200."],
+          ["Hale la fait avancer", "L’affectation la met ASSIGNED. Le changement d’état repasse par la même chaîne : clé, droit, domaine, sauvegarde."],
+          ["Cole la ferme", "La bande Clôture, c’est lui. Le dessin montre le contrôle de rôle, puis le domaine, puis la sauvegarde."],
+          ["Lecture refusée", "Reeves ou Hale demandent un dossier clos. Pointillé rouge : 403. Cole reçoit 200."],
+          ["Dépôt mort", "Dernière bande. La sauvegarde a pas lieu. Réponse 503. La demande bouge pas."],
         ]}
         src="/presentation/parcours-demande.png"
-        alt="Sequence from creation to close: Reeves creates, Hale assigns and advances, Cole seals, a closed read is refused, a dead store returns 503"
+        alt="Séquence de la création à la clôture : Reeves crée, Hale avance, Cole ferme, une lecture close est refusée, un dépôt mort répond 503"
       />
     </Slide>
   );
@@ -213,19 +212,19 @@ function Path() {
 function States() {
   return (
     <Slide
-      kicker="The only legal path"
-      title="A file moves one step at a time"
-      say="Point along the top row, then the two colored boxes. Any other jump is rejected."
+      kicker="Le seul chemin permis"
+      title="La demande avance d’un cran à la fois"
+      say="Pointe la rangée du haut, ensuite la boîte verte, ensuite la boîte rouge. Tout autre saut est rejeté."
     >
       <Split
         notes={[
-          ["The row", "NEW, then assigned, then in progress, then resolved, then closed. No skipping."],
-          ["Lock 1, green", "Work cannot start until someone is assigned. Taking a new file is what sets that."],
-          ["Lock 2, red", "Only Cole can close, and the file must already be resolved. Hale gets 403. Cole skipping a step gets 409."],
-          ["Closed", "Nobody edits it after that, not even Cole. Only Cole can open it. Everyone else sees the card and gets 403 if they try."],
+          ["La rangée", "NEW, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED. On saute pas."],
+          ["Garde 1, verte", "Le travail commence pas tant qu’il y a pas quelqu’un d’affecté. Prendre une demande NEW, c’est ce qui la met ASSIGNED."],
+          ["Garde 2, rouge", "Seul Cole peut fermer, et seulement depuis RESOLVED. Hale qui envoie CLOSED reçoit 403. Cole qui saute un cran reçoit 409."],
+          ["Clos", "Personne la modifie plus, même pas Cole. Lui seul peut l’ouvrir. Les autres voient la carte et reçoivent 403."],
         ]}
         src="/presentation/machine-etats.png"
-        alt="State machine: NEW to ASSIGNED to IN_PROGRESS to RESOLVED to CLOSED, with the assignment guard and the supervisor-only close guard"
+        alt="Machine d’états : NEW, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED, avec la garde d’affectation et la garde de fermeture réservée au superviseur"
       />
     </Slide>
   );
@@ -234,22 +233,24 @@ function States() {
 function People() {
   return (
     <Slide
-      kicker="The screen hides buttons. The server still checks."
-      title="Three terminals, three clearances"
-      say="The desk only shows the move that person can make. That is comfort. The real check is AuthorizationService, on the server, every time."
+      kicker="L’écran cache des boutons. Le serveur revérifie."
+      title="Trois terminaux, trois droits"
+      say="Le bureau montre juste le geste permis. C’est du confort. La vraie vérification, c’est AuthorizationService, sur le serveur, à chaque fois."
     >
       <div className="grid gap-3 md:grid-cols-3">
-        <Card title="Reeves · clerk">
-          Opens the files he filed. Notes are hidden. He does not take a file, move
-          it, or open a sealed one. A file from another watch stays off his board.
+        <Card title="Reeves · commis">
+          Il lit les demandes qu’il a ouvertes. Les notes sont masquées. Il prend
+          rien, il avance rien. La demande de l’autre quart, baie 2, est pas sur son
+          tableau.
         </Card>
-        <Card title="Hale · analyst">
-          Sees the whole open board, including Bay 2. Takes a file, starts the log,
-          marks it contained, writes a note. Cannot seal. Cannot open a sealed file.
+        <Card title="Hale · analyste">
+          Il voit tout ce qui est encore ouvert, y compris la baie 2. Il prend, il
+          commence le journal, il marque contenu, il écrit une note. Le scellement
+          est pas à lui.
         </Card>
-        <Card title="Cole · supervisor">
-          Same work as Hale, plus seal. He is the only one who can open a closed
-          file and read the seal note.
+        <Card title="Cole · superviseur">
+          Le même travail que Hale, plus le sceau. C’est le seul qui ouvre une
+          demande close et qui lit la note de scellement.
         </Card>
       </div>
     </Slide>
@@ -259,31 +260,24 @@ function People() {
 function Safety() {
   return (
     <Slide
-      kicker="Duplicates, outages, and the checks"
-      title="A second click must not do the work twice"
-      say="Two ideas. Idempotency: the same status command, same key, comes back with the first result and does not save again. Outage: if memory is switched off, the answer is 503 and the file is unchanged. Tests and CI exist so a later edit cannot quietly break that."
+      kicker="Doublons, panne, et ce qui surveille"
+      title="Le deuxième clic refait pas le travail"
+      say="Deux idées. La clé d’idempotence empêche un double changement d’état. Les tests et le pipeline empêchent qu’un prochain commit casse ça en silence."
     >
       <div className="grid gap-3 md:grid-cols-2">
-        <Card title="Same command, twice">
-          Change of status carries an idempotency key. The app stores the request
-          id, the new status, and who sent it. The same key with the same fingerprint
-          returns the saved result. The same key with a different status is a
-          conflict, 409. A refused command does not burn the key.
+        <Card title="La même commande, deux fois">
+          Un changement d’état porte une clé. L’application retient l’identifiant, le
+          nouvel état et qui l’a envoyé. Même clé, même empreinte : on renvoie le
+          résultat déjà sauvé, sans réécrire. Même clé, autre état : conflit, 409.
+          Une commande refusée brûle pas la clé.
         </Card>
-        <Card title="Store switched off">
-          The memory adapter can be marked unavailable. Get, save, and list then
-          fail. The use case does not invent a success. The API returns 503. The
-          desk button “Cut recorder” is only a demo switch.
-        </Card>
-        <Card title="Tests">
-          Valid create, empty title, illegal jump, agent trying to close, missing
-          file, repeated command, dead store, notes hidden from the clerk, sealed
-          file readable only by Cole.
-        </Card>
-        <Card title="CI">
-          On every push and pull request: install, format, lint, tests, then build.
-          One failure blocks the merge. Git stores the history. CI runs the checks.
-          Vercel publishes main after that.
+        <Card title="Ce qui le prouve">
+          Vitest couvre la création valide, le titre vide, le saut interdit, l’agent
+          qui veut fermer, la demande absente, la commande répétée, le dépôt mort,
+          les notes cachées au commis, et le dossier clos lisible seulement par Cole.
+          À chaque push : installation, format, lint, tests, puis build. Un échec
+          bloque l’intégration. Git garde l’historique. Le pipeline exécute les
+          vérifications. Vercel publie main ensuite.
         </Card>
       </div>
     </Slide>
@@ -293,18 +287,18 @@ function Safety() {
 function Demo() {
   return (
     <Slide
-      kicker="Five minutes in the room"
-      title="What to click"
-      say="Leave this slide up only if you need the order. Then go to the desk. Say who you are before you click."
+      kicker="Cinq minutes dans la salle"
+      title="Quoi cliquer"
+      say="Garde cette diapo juste pour l’ordre. Ensuite va au bureau. Dis qui tu es avant de cliquer."
     >
       <ol className="space-y-2 text-xl md:text-2xl">
         {[
-          "Open the site. The black hole is the front door. Enter the incident.",
-          "You start as Reeves. Read a file. Notes are sealed. Bay 2 is missing.",
-          "Switch to Hale. Bay 2 appears. Take a new file, start the log, mark it contained.",
-          "Switch to Cole. Seal that file. Open the already sealed Pacific crate. Reeves and Hale cannot.",
-          "Cut the recorder. The board goes red, 503. Restore it.",
-          "If someone asks about the crew, open Dossiers. If they ask what the papers disagree on, open Files.",
+          "Ouvre le site. Le trou noir, c’est la porte. Entre dans l’incident.",
+          "Tu commences comme Reeves. Lis une demande. Les notes sont masquées. La baie 2 est absente.",
+          "Passe à Hale. La baie 2 apparaît. Prends une demande neuve, commence le journal, marque-la contenue.",
+          "Passe à Cole. Scelle cette demande. Ouvre la caisse du Pacifique, déjà scellée. Reeves et Hale peuvent pas.",
+          "Coupe l’enregistreur. Le tableau devient rouge, 503. Remets-le.",
+          "Si on demande l’équipage, ouvre Dossiers. Si on demande les papiers qui jurent, ouvre Fichiers.",
         ].map((line, i) => (
           <li key={line}>
             <span className="mr-3 text-[#ff1a1a]">{i + 1}</span>
@@ -333,7 +327,7 @@ function Slide({
       <h1 className="tape-title mt-2 max-w-6xl text-5xl md:text-6xl">{title}</h1>
       <div className="mt-6 min-h-0 flex-1 overflow-auto">{children}</div>
       <p className="mt-4 max-w-5xl border-t border-white/10 pt-3 text-base text-white/55">
-        Say: {say}
+        Dis : {say}
       </p>
     </div>
   );
