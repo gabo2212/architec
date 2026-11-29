@@ -171,9 +171,16 @@ function Layers() {
     <Slide
       kicker="How the code is split"
       title="The rules sit in the middle. The website plugs in."
-      say="Point at the center. ServiceRequest does not know React, HTTP, or which database we use. If we swap the memory store for SQL, this box stays. That split is called ports and adapters."
+      say="Read the left column top to bottom and point at the matching box. The pink box on the right is what happens when the save fails."
     >
-      <Diagram
+      <Split
+        notes={[
+          ["1. Screens and API", "The desk and /api/requests. They take the click and the JSON. They do not decide if a jump is legal."],
+          ["2. Use cases", "One function per job: create, assign, change status. Permission is checked here, before anything is saved."],
+          ["3. Domain", "The law. Empty title, illegal jump, closed file. This box does not import React or a database."],
+          ["4 and 5. Ports and adapters", "A port is a hole: “I need to save.” The adapter is today’s plug: memory. Swap it for SQL and the law stays."],
+          ["Pink box", "If the store refuses, nothing is written and the site answers 503."],
+        ]}
         src="/presentation/frontieres.png"
         alt="Boundaries of the requests module: UI and API, use cases, domain, ports, adapters, and the failure path to HTTP 503"
       />
@@ -185,10 +192,17 @@ function Path() {
   return (
     <Slide
       kicker="One request, from click to save"
-      title="Load. Check. Save. Or stop."
-      say="Walk down the list once. The important sentence is the last one: if the save fails, nothing was written, and the screen says 503."
+      title="Follow one file down the drawing"
+      say="You do not read every arrow. Tell the five bands. Green arrows are the happy path. Red dotted arrows are the refusals."
     >
-      <Diagram
+      <Split
+        notes={[
+          ["Create", "Reeves posts a title and a description. The use case builds a NEW file and saves it. Answer 200."],
+          ["Hale works it", "Assign makes it ASSIGNED. The next status call checks the key, the permission, then the lock: someone must already be assigned."],
+          ["Cole seals it", "Only the supervisor may send CLOSED, and only from RESOLVED. Then it is saved."],
+          ["Someone else opens it", "Reeves or Hale ask for a sealed file. The permission check says no. 403. Cole gets 200."],
+          ["The store is dead", "The save never happens. The API says 503. The file is unchanged."],
+        ]}
         src="/presentation/parcours-demande.png"
         alt="Sequence from creation to close: Reeves creates, Hale assigns and advances, Cole seals, a closed read is refused, a dead store returns 503"
       />
@@ -201,9 +215,15 @@ function States() {
     <Slide
       kicker="The only legal path"
       title="A file moves one step at a time"
-      say="Draw it with your hand. Two locks. You must be assigned before work starts. Only Cole can close, and only after the file is resolved. A closed file cannot be edited, even by Cole."
+      say="Point along the top row, then the two colored boxes. Any other jump is rejected."
     >
-      <Diagram
+      <Split
+        notes={[
+          ["The row", "NEW, then assigned, then in progress, then resolved, then closed. No skipping."],
+          ["Lock 1, green", "Work cannot start until someone is assigned. Taking a new file is what sets that."],
+          ["Lock 2, red", "Only Cole can close, and the file must already be resolved. Hale gets 403. Cole skipping a step gets 409."],
+          ["Closed", "Nobody edits it after that, not even Cole. Only Cole can open it. Everyone else sees the card and gets 403 if they try."],
+        ]}
         src="/presentation/machine-etats.png"
         alt="State machine: NEW to ASSIGNED to IN_PROGRESS to RESOLVED to CLOSED, with the assignment guard and the supervisor-only close guard"
       />
@@ -337,10 +357,38 @@ function Tool({ name, job }: { name: string; job: string }) {
   );
 }
 
+function Split({
+  notes,
+  src,
+  alt,
+}: {
+  notes: [string, string][];
+  src: string;
+  alt: string;
+}) {
+  return (
+    <div className="grid h-full min-h-0 gap-4 lg:grid-cols-[22rem_1fr]">
+      <ol className="space-y-3 overflow-auto">
+        {notes.map(([title, detail]) => (
+          <li key={title}>
+            <p className="tape-title text-xl text-[#ff1a1a]">{title}</p>
+            <p className="text-lg leading-snug text-white/85">{detail}</p>
+          </li>
+        ))}
+      </ol>
+      <Diagram src={src} alt={alt} />
+    </div>
+  );
+}
+
 function Diagram({ src, alt }: { src: string; alt: string }) {
   return (
-    // The hand-in drawings are the diagrams. They stay light so the labels remain readable on a projector.
+    // The hand-in drawings stay on a light panel so the small labels remain readable.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} className="mx-auto max-h-[62vh] w-auto max-w-full bg-[#f6f4ef] object-contain" />
+    <img
+      src={src}
+      alt={alt}
+      className="mx-auto h-full max-h-[68vh] w-full bg-[#f6f4ef] object-contain"
+    />
   );
 }
