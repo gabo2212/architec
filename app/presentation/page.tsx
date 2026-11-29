@@ -173,14 +173,10 @@ function Layers() {
       title="The rules sit in the middle. The website plugs in."
       say="Point at the center. ServiceRequest does not know React, HTTP, or which database we use. If we swap the memory store for SQL, this box stays. That split is called ports and adapters."
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-2 text-center">
-        <Layer name="Screens" detail="Desk, dossiers, files, recorder. They show buttons. They do not decide the law." />
-        <Layer name="HTTP API" detail="/api/requests. Turns a web call into a use case, and a result into 200, 403, 409, or 503." />
-        <Layer name="Use cases" detail="Create, read, list, assign, change status, add a note. Each one checks permission first." />
-        <Layer name="Domain" detail="ServiceRequest and InternalNote. Empty title is refused. Illegal jumps are refused. A closed file stays closed." hot />
-        <Layer name="Ports" detail="Three holes: a place to save, a place to ask “is this allowed?”, a place to remember a repeated command." />
-        <Layer name="Adapters" detail="Today those holes are filled with memory and a fixed role table. Tomorrow they could be SQL and real login." />
-      </div>
+      <Diagram
+        src="/presentation/frontieres.png"
+        alt="Boundaries of the requests module: UI and API, use cases, domain, ports, adapters, and the failure path to HTTP 503"
+      />
     </Slide>
   );
 }
@@ -192,56 +188,25 @@ function Path() {
       title="Load. Check. Save. Or stop."
       say="Walk down the list once. The important sentence is the last one: if the save fails, nothing was written, and the screen says 503."
     >
-      <ol className="space-y-3 text-xl md:text-2xl">
-        {[
-          ["You press a button", "The desk sends your name and role in headers."],
-          ["The API route reads the JSON", "It does not invent a new state. It calls one use case."],
-          ["The use case asks permission", "AuthorizationService.can runs before any change."],
-          ["The domain checks the jump", "NEW can become ASSIGNED. You cannot leap to CLOSED."],
-          ["The store saves", "Today that store is a Map in memory."],
-          ["If the store is down", "The use case returns PERSISTENCE. The API answers 503. The Map is untouched."],
-        ].map(([title, detail], i) => (
-          <li key={title} className="grid gap-1 border-l-2 border-[#ff1a1a] pl-4 md:grid-cols-[16rem_1fr] md:gap-6">
-            <span>
-              <span className="mr-2 text-[#ff1a1a]">{i + 1}</span>
-              {title}
-            </span>
-            <span className="text-white/70">{detail}</span>
-          </li>
-        ))}
-      </ol>
+      <Diagram
+        src="/presentation/parcours-demande.png"
+        alt="Sequence from creation to close: Reeves creates, Hale assigns and advances, Cole seals, a closed read is refused, a dead store returns 503"
+      />
     </Slide>
   );
 }
 
 function States() {
-  const steps = ["NEW", "ASSIGNED", "IN PROGRESS", "RESOLVED", "CLOSED"];
   return (
     <Slide
       kicker="The only legal path"
       title="A file moves one step at a time"
       say="Draw it with your hand. Two locks. You must be assigned before work starts. Only Cole can close, and only after the file is resolved. A closed file cannot be edited, even by Cole."
     >
-      <div className="flex flex-wrap items-center gap-2 text-lg md:text-2xl">
-        {steps.map((step, i) => (
-          <span key={step} className="flex items-center gap-2">
-            <span className="border border-white px-3 py-2 font-[family-name:var(--font-display)] tracking-wide">
-              {step}
-            </span>
-            {i < steps.length - 1 && <span className="text-[#ff1a1a]">→</span>}
-          </span>
-        ))}
-      </div>
-      <div className="mt-8 grid gap-3 md:grid-cols-2">
-        <Card title="Lock 1">
-          Work cannot start until someone is assigned. Taking a new file is what
-          moves it from NEW to ASSIGNED.
-        </Card>
-        <Card title="Lock 2">
-          Only the supervisor can seal. The file must already be RESOLVED. Hale
-          sending CLOSED gets 403. Cole skipping a step gets 409.
-        </Card>
-      </div>
+      <Diagram
+        src="/presentation/machine-etats.png"
+        alt="State machine: NEW to ASSIGNED to IN_PROGRESS to RESOLVED to CLOSED, with the assignment guard and the supervisor-only close guard"
+      />
     </Slide>
   );
 }
@@ -372,11 +337,10 @@ function Tool({ name, job }: { name: string; job: string }) {
   );
 }
 
-function Layer({ name, detail, hot }: { name: string; detail: string; hot?: boolean }) {
+function Diagram({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className={`px-4 py-3 ${hot ? "border-2 border-[#ff1a1a]" : "border border-white/20"}`}>
-      <p className="tape-title text-2xl">{name}</p>
-      <p className="text-lg text-white/70">{detail}</p>
-    </div>
+    // The hand-in drawings are the diagrams. They stay light so the labels remain readable on a projector.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} className="mx-auto max-h-[62vh] w-auto max-w-full bg-[#f6f4ef] object-contain" />
   );
 }
