@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TopographicLines } from "@/components/ui/topographic-lines";
 import { useSession } from "@/lib/session";
 import { DESK_LINE } from "@/lib/lore";
 
@@ -19,6 +20,16 @@ export function CrtShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="crt-shell text-[var(--paper)]">
+      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
+        <TopographicLines
+          interactive={false}
+          levels={7}
+          speed={0.6}
+          lineColor="rgba(255,255,255,0.35)"
+          className="bg-transparent text-white/35 dark:bg-transparent"
+          style={{ backgroundColor: "transparent" }}
+        />
+      </div>
       <div className="scanlines pointer-events-none fixed inset-0 z-40" aria-hidden />
       <a
         href="#content"
@@ -26,7 +37,7 @@ export function CrtShell({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="border-b border-white/15 bg-black">
+      <header className="relative z-10 border-b border-white/15 bg-black">
         <div className="mx-auto flex w-full max-w-[1800px] flex-wrap items-end justify-between gap-6 px-6 py-6 lg:px-10">
           <div>
             <p className="kicker">Final audio log · FLT 14A</p>
@@ -83,7 +94,10 @@ export function CrtShell({ children }: { children: React.ReactNode }) {
           {DESK_LINE}
         </p>
       </header>
-      <main id="content" className="mx-auto w-full max-w-[1800px] px-6 py-8 lg:px-10">
+      <main
+        id="content"
+        className="relative z-10 mx-auto w-full max-w-[1800px] px-6 py-8 lg:px-10"
+      >
         {children}
       </main>
     </div>

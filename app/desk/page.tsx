@@ -327,59 +327,62 @@ function FileCard({
     <li
       className={`file-card ${breathing ? "file-card-hot" : ""} ${hot ? "file-card-hit" : ""}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="kicker">
-            {row.id}
-            {row.category === "KEY_CONTAINMENT" && (
-              <Image
-                src="/crew/key-hostile.png"
-                alt=""
-                width={24}
-                height={24}
-                className="ml-2 inline h-6 w-6 align-middle"
-              />
-            )}
-          </p>
-          <h2 className="tape-title mt-2 text-4xl lg:text-5xl">{row.title}</h2>
-          <p className="mt-3 text-lg leading-relaxed text-white/80">
-            {row.description}
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="pill">{STATUS_READOUT[row.status]}</p>
-          <p className="mt-2 text-sm tracking-[0.16em] text-[#ff1a1a]">{threat}</p>
-          <p className="mt-1 text-base text-white/70">
-            {CATEGORY_LABELS[row.category]}
-          </p>
-        </div>
-      </div>
-      {row.status === "CLOSED" && (
-        <p className="seal-stamp mt-3">Classified — supervisor seal</p>
-      )}
-      {role === "EMPLOYEE" ? (
-        <p className="mt-4 text-base text-white/55">Notes sealed on this terminal.</p>
-      ) : (
-        row.internalNotes[0] && (
-          <p className="mt-4 text-base text-white/75">
-            Latest note: {row.internalNotes[row.internalNotes.length - 1].body}
-          </p>
-        )
-      )}
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        {nextStep(row, role, onAssign, onStatus)}
-        {row.status !== "CLOSED" || role === "SUPERVISOR" ? (
-          <Link
-            href={`/requests/${row.id}`}
-            className="text-lg text-white/75 underline"
-          >
-            Read the file
-          </Link>
-        ) : (
-          <p className="text-lg text-white/55">Sealed. Only Cole can open it.</p>
+      <div className="flex items-start gap-4">
+        {row.category === "KEY_CONTAINMENT" && (
+          <Image
+            src="/crew/key-hostile.png"
+            alt="Recovered key"
+            width={88}
+            height={88}
+            className="shrink-0 object-contain"
+            style={{ width: 88, height: 88 }}
+          />
         )}
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="kicker">{row.id}</p>
+              <h2 className="tape-title mt-2 text-4xl lg:text-5xl">{row.title}</h2>
+              <p className="mt-3 text-lg leading-relaxed text-white/80">
+                {row.description}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="pill">{STATUS_READOUT[row.status]}</p>
+              <p className="mt-2 text-sm tracking-[0.16em] text-[#ff1a1a]">{threat}</p>
+              <p className="mt-1 text-base text-white/70">
+                {CATEGORY_LABELS[row.category]}
+              </p>
+            </div>
+          </div>
+          {row.status === "CLOSED" && (
+            <p className="seal-stamp mt-3">Classified — supervisor seal</p>
+          )}
+          {role === "EMPLOYEE" ? (
+            <p className="mt-4 text-base text-white/55">Notes sealed on this terminal.</p>
+          ) : (
+            row.internalNotes[0] && (
+              <p className="mt-4 text-base text-white/75">
+                Latest note: {row.internalNotes[row.internalNotes.length - 1].body}
+              </p>
+            )
+          )}
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {nextStep(row, role, onAssign, onStatus)}
+            {row.status !== "CLOSED" || role === "SUPERVISOR" ? (
+              <Link
+                href={`/requests/${row.id}`}
+                className="text-lg text-white/75 underline"
+              >
+                Read the file
+              </Link>
+            ) : (
+              <p className="text-lg text-white/55">Sealed. Only Cole can open it.</p>
+            )}
+          </div>
+          {notice && <p className="alert mt-3">{notice}</p>}
+        </div>
       </div>
-      {notice && <p className="alert mt-3">{notice}</p>}
     </li>
   );
 }
