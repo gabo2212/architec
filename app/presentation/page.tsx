@@ -95,6 +95,8 @@ function Lore() {
       title="Cinq personnes. Un vaisseau. Les Keys."
       say="L’histoire d’abord. Un seul registre de travail. Les autres papiers existent, ils se contredisent, et le bureau les mélange pas."
     >
+      <div className="grid h-full min-h-0 items-start gap-6 lg:grid-cols-[16rem_1fr]">
+        <SidePic src="/presentation/extra-d.webp" alt="Écran Spotify, jumeau audio près de Tel-Aviv" />
       <div className="grid gap-4 md:grid-cols-2">
         <Card title="Le registre retenu">
           Début 2011 : départ d’Odyssey 9. Vers juillet, cap sur Europe. Le 24 août,
@@ -119,8 +121,9 @@ function Lore() {
         <Card title="Les papiers qui jurent">
           Le relevé d’épave, le projet Phaethon, le manifeste SC-84, la copie de
           cabine et le fragment daté 2167 restent dans la caisse. Chacun est étiqueté
-          comme un autre récit. Aucun remplace le registre.
+          comme un autre récit.           Aucun remplace le registre.
         </Card>
+      </div>
       </div>
     </Slide>
   );
@@ -228,6 +231,11 @@ function People() {
       title="Trois terminaux, trois droits"
       say="Le bureau montre juste le geste permis. C’est du confort. La vraie vérification, c’est AuthorizationService, sur le serveur, à chaque fois."
     >
+      <div className="grid h-full min-h-0 items-start gap-6 lg:grid-cols-[16rem_1fr]">
+        <div className="flex flex-col gap-3">
+          <SidePic src="/presentation/extra-e.webp" alt="Mème comparant un enfant et un personnage de jeu" />
+          <SidePic src="/presentation/extra-f.webp" alt="Miniature avec une nuque annotée" />
+        </div>
       <div className="grid gap-3 md:grid-cols-3">
         <Card title="Reeves · commis">
           Il lit les demandes qu’il a ouvertes. Les notes sont masquées. Il prend
@@ -242,6 +250,7 @@ function People() {
         <Card title="Cole · superviseur">
           Le même travail que Hale, plus le sceau et l’ouverture d’une demande close.
         </Card>
+      </div>
       </div>
     </Slide>
   );
