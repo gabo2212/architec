@@ -76,7 +76,7 @@ function Title() {
         <img
           src="/presentation/equipage.png"
           alt="Cinq membres d’Odyssey 9 en combinaison, de gauche à droite Mateo, Joe, Case, Forrest et Darren"
-          className="max-h-[58vh] w-full object-contain"
+          className="h-full max-h-[62vh] w-full object-cover object-top"
         />
         <p className="text-2xl leading-snug text-white/80 md:text-3xl">
           Odyssey 9 part vers Jupiter en 2011. L’enregistreur sort du Pacifique en
@@ -95,7 +95,7 @@ function Lore() {
       title="Cinq personnes. Un vaisseau. Les Keys."
       say="L’histoire d’abord. Un seul registre de travail. Les autres papiers existent, ils se contredisent, et le bureau les mélange pas."
     >
-      <div className="grid h-full min-h-0 items-start gap-6 lg:grid-cols-[16rem_1fr]">
+      <div className="grid h-full min-h-0 items-stretch gap-6 lg:grid-cols-[minmax(18rem,38%)_1fr]">
         <SidePic src="/presentation/extra-d.webp" alt="Écran Spotify, jumeau audio près de Tel-Aviv" />
       <div className="grid gap-4 md:grid-cols-2">
         <Card title="Le registre retenu">
@@ -136,7 +136,7 @@ function Product() {
       title="Créer, affecter et fermer des demandes"
       say="Jupiter, c’est le sujet des demandes. C’est pas une règle. Les règles portent sur les demandes."
     >
-      <div className="grid h-full min-h-0 items-center gap-6 lg:grid-cols-[18rem_1fr]">
+      <div className="grid h-full min-h-0 items-stretch gap-6 lg:grid-cols-[minmax(18rem,40%)_1fr]">
         <SidePic src="/presentation/extra-a.webp" alt="Personne à côté d’une voiture, la nuit" />
       <ol className="grid gap-3 text-xl md:grid-cols-2 md:text-2xl">
         {[
@@ -167,7 +167,7 @@ function Stack() {
       title="Une langue, un site, des tests à côté"
       say="Chaque boîte a une job. TypeScript, c’est la langue. Next.js, c’est le site et l’API. Vitest vérifie les règles. GitHub Actions fait ces vérifications. Vercel héberge."
     >
-      <div className="grid h-full min-h-0 items-center gap-6 lg:grid-cols-[18rem_1fr]">
+      <div className="grid h-full min-h-0 items-stretch gap-6 lg:grid-cols-[minmax(18rem,38%)_1fr]">
         <SidePic src="/presentation/extra-b.webp" alt="Portrait en chandail rouge" />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Tool name="TypeScript" job="Le type des règles, de l’API et des écrans. Les erreurs sortent avant le clic." />
@@ -231,8 +231,8 @@ function People() {
       title="Trois terminaux, trois droits"
       say="Le bureau montre juste le geste permis. C’est du confort. La vraie vérification, c’est AuthorizationService, sur le serveur, à chaque fois."
     >
-      <div className="grid h-full min-h-0 items-start gap-6 lg:grid-cols-[16rem_1fr]">
-        <div className="flex flex-col gap-3">
+      <div className="grid h-full min-h-0 items-stretch gap-6 lg:grid-cols-[minmax(18rem,40%)_1fr]">
+        <div className="grid min-h-0 grid-rows-2 gap-3">
           <SidePic src="/presentation/extra-e.webp" alt="Mème comparant un enfant et un personnage de jeu" />
           <SidePic src="/presentation/extra-f.webp" alt="Miniature avec une nuque annotée" />
         </div>
@@ -263,7 +263,7 @@ function Safety() {
       title="Le deuxième clic refait pas le travail"
       say="Deux idées. La clé d’idempotence empêche un double changement d’état. Les tests et le pipeline empêchent qu’un prochain commit casse ça en silence."
     >
-      <div className="grid h-full min-h-0 items-center gap-6 lg:grid-cols-[18rem_1fr]">
+      <div className="grid h-full min-h-0 items-stretch gap-6 lg:grid-cols-[minmax(18rem,40%)_1fr]">
         <SidePic src="/presentation/extra-c.webp" alt="Personne au micro à côté d’un personnage" />
       <div className="grid gap-3 md:grid-cols-2">
         <Card title="La même commande, deux fois">
@@ -287,7 +287,7 @@ function Safety() {
 function SidePic({ src, alt }: { src: string; alt: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} className="max-h-[52vh] w-full object-contain" />
+    <img src={src} alt={alt} className="h-full max-h-[62vh] min-h-48 w-full object-cover object-center" />
   );
 }
 
@@ -342,7 +342,7 @@ function Split({
   alt: string;
 }) {
   return (
-    <div className="grid h-full min-h-0 gap-4 lg:grid-cols-[22rem_1fr]">
+    <div className="grid h-full min-h-0 gap-5 lg:grid-cols-[minmax(16rem,28%)_1fr]">
       <ol className="space-y-3 overflow-auto">
         {notes.map(([title, detail]) => (
           <li key={title}>
