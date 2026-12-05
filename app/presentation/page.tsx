@@ -231,26 +231,26 @@ function People() {
       title="Trois terminaux, trois droits"
       say="Le bureau montre juste le geste permis. C’est du confort. La vraie vérification, c’est AuthorizationService, sur le serveur, à chaque fois."
     >
-      <div className="grid h-full min-h-0 items-stretch gap-6 lg:grid-cols-[minmax(18rem,40%)_1fr]">
-        <div className="grid min-h-0 grid-rows-2 gap-3">
-          <SidePic src="/presentation/extra-e.webp" alt="Mème comparant un enfant et un personnage de jeu" />
-          <SidePic src="/presentation/extra-f.webp" alt="Miniature avec une nuque annotée" />
+      <div className="flex h-full min-h-0 flex-col gap-4">
+        <div className="grid gap-3 md:grid-cols-3">
+          <Card title="Reeves · commis">
+            Il lit les demandes qu’il a ouvertes. Les notes sont masquées. Il prend
+            rien, il avance rien. La demande de l’autre quart, baie 2, est pas sur son
+            tableau.
+          </Card>
+          <Card title="Hale · analyste">
+            Il voit tout ce qui est encore ouvert, y compris la baie 2. Il prend, il
+            commence le journal, il marque contenu, il écrit une note. Le scellement
+            est pas à lui.
+          </Card>
+          <Card title="Cole · superviseur">
+            Le même travail que Hale, plus le sceau et l’ouverture d’une demande close.
+          </Card>
         </div>
-      <div className="grid gap-3 md:grid-cols-3">
-        <Card title="Reeves · commis">
-          Il lit les demandes qu’il a ouvertes. Les notes sont masquées. Il prend
-          rien, il avance rien. La demande de l’autre quart, baie 2, est pas sur son
-          tableau.
-        </Card>
-        <Card title="Hale · analyste">
-          Il voit tout ce qui est encore ouvert, y compris la baie 2. Il prend, il
-          commence le journal, il marque contenu, il écrit une note. Le scellement
-          est pas à lui.
-        </Card>
-        <Card title="Cole · superviseur">
-          Le même travail que Hale, plus le sceau et l’ouverture d’une demande close.
-        </Card>
-      </div>
+        <div className="grid min-h-0 flex-1 items-end gap-4 sm:grid-cols-2">
+          <FullPic src="/presentation/extra-e.webp" alt="Mème comparant un enfant et un personnage de jeu" />
+          <FullPic src="/presentation/extra-f.webp" alt="Miniature avec une nuque annotée" />
+        </div>
       </div>
     </Slide>
   );
@@ -281,6 +281,13 @@ function Safety() {
       </div>
       </div>
     </Slide>
+  );
+}
+
+function FullPic({ src, alt }: { src: string; alt: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} className="max-h-[34vh] w-full object-contain object-bottom" />
   );
 }
 
