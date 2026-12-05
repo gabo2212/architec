@@ -133,6 +133,8 @@ function Product() {
       title="Créer, affecter et fermer des demandes"
       say="Jupiter, c’est le sujet des demandes. C’est pas une règle. Les règles portent sur les demandes."
     >
+      <div className="grid h-full min-h-0 items-center gap-6 lg:grid-cols-[18rem_1fr]">
+        <SidePic src="/presentation/extra-a.webp" alt="Personne à côté d’une voiture, la nuit" />
       <ol className="grid gap-3 text-xl md:grid-cols-2 md:text-2xl">
         {[
           "Créer une demande",
@@ -150,6 +152,7 @@ function Product() {
           </li>
         ))}
       </ol>
+      </div>
     </Slide>
   );
 }
@@ -161,6 +164,8 @@ function Stack() {
       title="Une langue, un site, des tests à côté"
       say="Chaque boîte a une job. TypeScript, c’est la langue. Next.js, c’est le site et l’API. Vitest vérifie les règles. GitHub Actions fait ces vérifications. Vercel héberge."
     >
+      <div className="grid h-full min-h-0 items-center gap-6 lg:grid-cols-[18rem_1fr]">
+        <SidePic src="/presentation/extra-b.webp" alt="Portrait en chandail rouge" />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Tool name="TypeScript" job="Le type des règles, de l’API et des écrans. Les erreurs sortent avant le clic." />
         <Tool name="React" job="Les écrans : entrée, bureau, dossiers, fichiers, enregistreur." />
@@ -168,6 +173,7 @@ function Stack() {
         <Tool name="Tailwind" job="Le look noir, blanc et rouge. Juste la mise en page. Aucune règle dans le CSS." />
         <Tool name="Vitest" job="Des tests qui essaient de casser les règles : titre vide, saut illégal, mauvaise personne, commande en double, dépôt mort." />
         <Tool name="GitHub + Vercel" job="Chaque push sur main est vérifié, puis publié sur architec-sigma.vercel.app." />
+      </div>
       </div>
     </Slide>
   );
@@ -248,6 +254,8 @@ function Safety() {
       title="Le deuxième clic refait pas le travail"
       say="Deux idées. La clé d’idempotence empêche un double changement d’état. Les tests et le pipeline empêchent qu’un prochain commit casse ça en silence."
     >
+      <div className="grid h-full min-h-0 items-center gap-6 lg:grid-cols-[18rem_1fr]">
+        <SidePic src="/presentation/extra-c.webp" alt="Personne au micro à côté d’un personnage" />
       <div className="grid gap-3 md:grid-cols-2">
         <Card title="La même commande, deux fois">
           Un changement d’état porte une clé. L’application retient l’identifiant, le
@@ -262,7 +270,15 @@ function Safety() {
           publie main ensuite.
         </Card>
       </div>
+      </div>
     </Slide>
+  );
+}
+
+function SidePic({ src, alt }: { src: string; alt: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} className="max-h-[52vh] w-full object-contain" />
   );
 }
 
